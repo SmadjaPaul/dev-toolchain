@@ -1,0 +1,25 @@
+# dev-toolchain (PLT-922) : racine qui assemble tous les modules et porte le lock.
+# Les consommateurs (Mac, workers, Optio) incluent les modules et copient mise.lock au SHA.
+# `include` n'accepte ni [settings] ni [tasks] : les réglages sont donc ici et dans chaque consommateur.
+include = [
+  "modules/base.toml",
+  "modules/node.toml",
+  "modules/python.toml",
+  "modules/rust.toml",
+  "modules/kube.toml",
+  "modules/iac.toml",
+  "modules/gcp.toml",
+  "modules/doppler.toml",
+]
+
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+
+[tasks.check]
+description = "Valide les modules et le lock (hors ligne)"
+run = "bash scripts/check.sh"
+
+[tasks.lock]
+description = "Régénère mise.lock pour les trois plateformes"
+run = "mise lock --platform linux-x64,linux-arm64,macos-arm64"

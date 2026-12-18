@@ -1,0 +1,58 @@
+name: CI
+
+# Le job garde le nom `ci` : bootstrap-repo.sh le rend obligatoire sur main.
+# Actions épinglées par SHA complet (retrouver un SHA : gh api repos/<owner>/<action>/commits/<tag> -q .sha).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    name: ci
+    # Dépôt privé : runner ARC du dépôt à créer (PLT-922, scale set dans kube-ops).
+    # D'ici là, ubuntu-latest consomme des minutes GitHub (facturation limitée).
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fichiers d'entrée agent
+        run: test -s AGENTS.md && test -s CLAUDE.md
+      # mise installé depuis la release épinglée, binaire vérifié par SHA-256 (pas de script distant).
+      - name: Installer mise
+        env:
+          MISE_VERSION: v2026.12.2
+          MISE_SHA256: dac16fb5eb713f043378f016d1c0b62119e19023e6a469e56504f0f10cb1bab5
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL -o "$RUNNER_TEMP/mise" "https://github.com/jdx/mise/releases/download/${MISE_VERSION}/mise-${MISE_VERSION}-linux-x64"
+          echo "${MISE_SHA256}  $RUNNER_TEMP/mise" | sha256sum -c -
+          install -m 0755 "$RUNNER_TEMP/mise" "$HOME/.local/bin/mise"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # Même commande que dans AGENTS.md.
+      - name: Contrôle statique
+        env:
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: bash scripts/check.sh
+      # mise vérifie les téléchargements, pas les installations présentes : dossier de données vide.
+      - name: Installation à vide
+        env:
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+          MISE_DATA_DIR: ${{ runner.temp }}/mise-data
+          MISE_LOCKED: "1"
+        run: |
+          set -euo pipefail
+          mise install
+          mise ls --current

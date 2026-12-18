@@ -1,0 +1,3 @@
+# Node : requis par wrangler et par les dépôts web. Même version que le mise.lock de homelab-infra.
+[tools]
+node = "26.15.0"

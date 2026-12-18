@@ -1,0 +1,6 @@
+# Infrastructure as code : OpenTofu et ses contrôles.
+[tools]
+opentofu = "1.13.11"
+tflint = "0.66.0"
+terraform-docs = "0.25.1"
+conftest = "0.71.1"
