@@ -1,0 +1,11 @@
+# Kubernetes : lecture et déploiement. kubectl suit le cluster à un cran de version près.
+[tools]
+kubectl = "1.38.0"
+helm = "4.3.3"
+kustomize = "5.8.3"
+k9s = "0.60.0"
+flux2 = "2.10.2"
+argocd = "3.6.7"
+kubeconform = "0.8.0"
+kubectx = "0.11.0"
+talosctl = "1.14.8"

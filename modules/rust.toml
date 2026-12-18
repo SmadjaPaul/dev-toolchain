@@ -1,0 +1,3 @@
+# Rust via le backend rust de mise (rustup géré par mise).
+[tools]
+rust = "1.100.1"

@@ -1,0 +1,5 @@
+# Python et son gestionnaire. dbt passe par un environnement uv par projet (uv.lock), pas par ce module.
+[tools]
+python = "3.12"
+uv = "0.13.17"
+ruff = "0.17.8"

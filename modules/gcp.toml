@@ -1,0 +1,3 @@
+# Google Cloud. Jetons courts par impersonation de compte de service : voir le ticket secrets (PLT-923).
+[tools]
+gcloud = "596.0.0"
