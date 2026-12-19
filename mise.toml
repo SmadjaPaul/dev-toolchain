@@ -13,6 +13,8 @@ include = [
   "modules/cloudflare.toml",
   "modules/doppler.toml",
   "modules/ci.toml",
+  "modules/go.toml",
+  "modules/security.toml",
 ]
 
 [settings]
