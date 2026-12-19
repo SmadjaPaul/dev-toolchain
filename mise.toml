@@ -9,6 +9,7 @@ include = [
   "modules/kube.toml",
   "modules/iac.toml",
   "modules/gcp.toml",
+  "modules/oracle.toml",
   "modules/cloudflare.toml",
   "modules/doppler.toml",
 ]
