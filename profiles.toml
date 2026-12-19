@@ -1,0 +1,11 @@
+# Profils d'agent : chaque profil est une liste de modules. `python3 -I scripts/profiles.py --write` génère
+# profiles/<nom>.toml (un [tools] à plat : mise interdit `include` dans un fichier inclus) ; check.sh vérifie la synchro.
+# Un consommateur inclut UN profil : include = ["git::https://github.com/SmadjaPaul/dev-toolchain.git//profiles/<nom>.toml?ref=<sha>"]
+[profiles]
+agent-base = ["base", "python"]
+agent-data = ["base", "python"]                      # + data quand ce module existera (dbt-postgres)
+agent-infra = ["base", "kube", "iac", "doppler", "ci", "gcp", "oracle", "node", "cloudflare", "security"]
+agent-go = ["base", "go", "security"]                # providers Terraform
+agent-web = ["base", "node", "cloudflare"]
+ci = ["ci"]
+dev-mac = ["base", "kube", "iac", "python", "node", "rust", "gcp", "oracle", "cloudflare", "doppler"]  # le Mac, avec Rust
