@@ -12,6 +12,7 @@ include = [
   "modules/oracle.toml",
   "modules/cloudflare.toml",
   "modules/doppler.toml",
+  "modules/ci.toml",
 ]
 
 [settings]
