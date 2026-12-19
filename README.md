@@ -2,8 +2,58 @@
 
 Outils de développement partagés (mise) pour le Mac, les workers du cluster et Optio. Voir `AGENTS.md`.
 
-Utilisation par un dépôt consommateur :
+## Modules et profils
+
+- `modules/*.toml` : un module par domaine d'outils (`[tools]`, versions épinglées).
+- `profiles.toml` : la liste des profils, chacun une liste de modules.
+- `profiles/<nom>.toml` : fichier **généré** (`python3 -I scripts/profiles.py --write`), un `[tools]` à plat. Il est plat parce que mise interdit `include` dans un fichier inclus.
+- `mise.lock` (+ `.mise/locks/`) : un seul lock pour tous les modules. Un profil est un sous-ensemble : le consommateur copie ce lock au même SHA, `mise install --locked` n'installe que les outils du profil.
+
+| Profil | Modules | Pour |
+|---|---|---|
+| `agent-base` | base, python | agent généraliste |
+| `agent-data` | base, python (+ `data` à venir) | data platform (Orilue) |
+| `agent-infra` | base, kube, iac, doppler, ci, gcp, oracle, node, cloudflare, security | cluster, IaC, cloud |
+| `agent-go` | base, go, security | providers Terraform |
+| `agent-web` | base, node, cloudflare | sites, wrangler |
+| `ci` | ci | jobs de contrôle CI |
+| `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler | poste de Paul |
+
+Rust n'est que dans `dev-mac` : aucun dépôt ne compile de Rust (providers en Go), `check.sh` l'impose.
+Ajouter un profil : une ligne dans `profiles.toml`, puis `--write`, puis commiter.
+
+## Utilisation par un dépôt consommateur
+
+Un seul include (SHA complet, jamais une branche), et le `mise.lock` du même SHA :
 
 ```toml
-include = ["git::https://github.com/SmadjaPaul/dev-toolchain.git//modules/python.toml?ref=<sha-complet>"]
+include = ["git::https://github.com/SmadjaPaul/dev-toolchain.git//profiles/agent-data.toml?ref=<sha-complet>"]
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
 ```
+
+## Choix du profil par un pod Optio ou un job ARC (proposition, non appliquée)
+
+Le profil est une variable `TOOLCHAIN_PROFILE` (défaut `agent-base`) ; le SHA reste épinglé dans le script du consommateur.
+Extrait à ajouter à `.optio/setup.sh` (kube-ops, chemin réservé : à faire par la session PLT-925 ou par Paul) :
+
+```bash
+profile="${TOOLCHAIN_PROFILE:-agent-base}"; sha=<sha-complet-dev-toolchain>
+d="$HOME/.toolchain"; mkdir -p "$d/.mise"
+curl -fsSL "https://codeload.github.com/SmadjaPaul/dev-toolchain/tar.gz/$sha" | tar -xz -C "$d" --strip-components=1 \
+  "dev-toolchain-$sha/profiles/$profile.toml" "dev-toolchain-$sha/mise.lock" "dev-toolchain-$sha/.mise"
+cp "$d/profiles/$profile.toml" "$d/mise.toml"
+MISE_LOCKED=1 mise -C "$d" install && eval "$(mise -C "$d" env -s bash)"
+```
+
+Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du dépôt. Valeurs prévues : `agent-data` pour Orilue, `agent-go` pour les providers, `ci` pour les contrôles.
+
+## Contrôles
+
+`bash scripts/check.sh` (hors ligne) : modules, lock sur trois plateformes, profils synchrones et résolubles. PostgreSQL n'est pas fourni par mise : il vient d'un service (CI) ou d'un conteneur.
+
+## Hors modules (limites connues)
+
+- **dbt** : pas de module `data`. `pipx:dbt-postgres` 1.11.0 figerait un graphe de 1 929 lignes mais résout dbt-core 1.12.0 ; `pipx:dbt-core` 1.12.8 avec `uvx_args = "--with dbt-postgres==1.11.0"` s'installe (testé) mais mise n'écrit aucun graphe et `mise lock --check` échoue. dbt reste installé par le `requirements.txt` d'Orilue ; le profil `agent-data` fournit python et uv.
+- **semgrep** : 1.189.0 en pipx demande un graphe de 1 948 lignes (au-delà du plafond de PR). Il reste installé par les CI des dépôts.

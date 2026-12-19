@@ -35,6 +35,9 @@ else
   report FAIL lock-present "mise.lock absent"
 fi
 
+# 3b. Profils (profiles.toml) : fichiers générés synchrones, outils dans le lock, résolution réelle de chacun.
+if python3 -I scripts/profiles.py; then report PASS profils "tous les profils se résolvent"; else report FAIL profils "voir le détail ci-dessus"; fi
+
 # 4. Aucun secret ni adresse personnelle dans le dépôt.
 if grep -rIiE 'BEGIN [A-Z ]*PRIVATE KEY|dp\.st\.|ghp_|token *= *"[^"]+"|password *=' --exclude-dir=.git --exclude=check.sh . >/dev/null 2>&1; then
   report FAIL secrets "motif de secret trouvé"
