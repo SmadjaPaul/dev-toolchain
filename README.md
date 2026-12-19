@@ -52,3 +52,8 @@ Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du d
 ## Contrôles
 
 `bash scripts/check.sh` (hors ligne) : modules, lock sur trois plateformes, profils synchrones et résolubles. PostgreSQL n'est pas fourni par mise : il vient d'un service (CI) ou d'un conteneur.
+
+## Hors modules (limites connues)
+
+- **dbt** : pas de module `data`. `pipx:dbt-postgres` 1.11.0 figerait un graphe de 1 929 lignes mais résout dbt-core 1.12.0 ; `pipx:dbt-core` 1.12.8 avec `uvx_args = "--with dbt-postgres==1.11.0"` s'installe (testé) mais mise n'écrit aucun graphe et `mise lock --check` échoue. dbt reste installé par le `requirements.txt` d'Orilue ; le profil `agent-data` fournit python et uv.
+- **semgrep** : 1.189.0 en pipx demande un graphe de 1 948 lignes (au-delà du plafond de PR). Il reste installé par les CI des dépôts.
