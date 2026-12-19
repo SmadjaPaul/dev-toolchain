@@ -22,7 +22,7 @@ sont pas répétées ici.
 
 ## Carte du dépôt
 
-- `modules/*.toml` : un module par domaine d'outils (base, node, python, rust, kube, iac, gcp, oracle, cloudflare, doppler). Uniquement `[tools]`, versions épinglées, aucun outil dans deux modules.
+- `modules/*.toml` : un module par domaine d'outils (base, node, python, rust, kube, iac, gcp, oracle, cloudflare, doppler, ci, go, security). Uniquement `[tools]`, versions épinglées, aucun outil dans deux modules.
 - `mise.toml` : inclut tous les modules et porte `[settings]` (lock multi-plateforme).
 - `mise.lock` : versions, checksums et attestations par plateforme.
 - `scripts/` : contrôles hors ligne.
