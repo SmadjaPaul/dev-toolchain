@@ -490,6 +490,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176181"
 
+[[tools."pipx:oci-cli"]]
+version = "3.99.0"
+backend = "pipx:oci-cli"
+specifiers = ["3.99.0"]
+uv = { path = ".mise/locks/pipx-oci-cli/3.99.0", digest = "sha256:38817fe2129417a369ff296d384571c7b809f0bcfb30fcd5e83889622cb0a52d" }
+
 [[tools.pre-commit]]
 version = "4.7.0"
 backend = "aqua:pre-commit/pre-commit"

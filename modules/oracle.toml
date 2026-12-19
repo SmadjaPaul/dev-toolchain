@@ -1,0 +1,3 @@
+# Oracle Cloud (Always Free strict). Installé par pipx : le lock fige la version et ses dépendances (.mise/locks).
+[tools]
+"pipx:oci-cli" = "3.99.0"
