@@ -33,7 +33,7 @@ sont pas répétées ici.
 - `include` de mise accepte `[tools]`, `[env]`, `[vars]`, `[hooks]` et `[bootstrap]` ; il refuse `[tasks]` et `[settings]`. Chaque consommateur définit donc ses propres réglages et tâches.
 - Un consommateur inclut un module avec un SHA complet (`git::…?ref=<sha>`) et copie `mise.lock` du même SHA, puis lance `mise install --locked`. Jamais une branche.
 - Le lock vérifie les téléchargements, pas les installations présentes : prouver une installation avec un dossier de données vide.
-- Les backends `pipx:` et `npm:` (oci-cli, wrangler) sont figés par des fichiers `.mise/locks/` (uv, aube), à commiter avec `mise.lock`. Générer le lock avec uv 0.12.10 ou plus (`mise install uv` d'abord), sinon mise laisse l'entrée sans graphe de dépendances et `mise lock --check` échoue.
+- Les backends `pipx:` et `npm:` (oci-cli, wrangler) sont figés par des fichiers `.mise/locks/` (uv, aube), à commiter avec `mise.lock`. Générer le lock avec uv 0.12.10 ou plus (`mise install uv` d'abord), sinon mise laisse l'entrée sans graphe de dépendances et `mise lock --check` échoue. Pour un nouvel outil `pipx:`, préférer l'option `python = "3.12"` (Python privé, graphe plus court ; voir README).
 - Aucun secret ici. Les secrets passent par les tâches des dépôts consommateurs (`secrets = [...]`, fnox).
 
 ## Communication

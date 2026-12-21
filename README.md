@@ -53,7 +53,10 @@ Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du d
 
 `bash scripts/check.sh` (hors ligne) : modules, lock sur trois plateformes, profils synchrones et résolubles. PostgreSQL n'est pas fourni par mise : il vient d'un service (CI) ou d'un conteneur.
 
+## Graphes uv : Python privé épinglé
+
+Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte (3.10, 3.11, PyPy…), et l'installation prend le Python présent. L'option `python = "3.12"` donne à l'outil un Python privé et fige `requires-python = "==3.12.*"` : le graphe est plus court et ne dépend plus du profil. Le lock fige les paquets Python, pas le binaire de l'interpréteur privé (micro-version choisie à l'installation). Appliqué à semgrep 1.189.0 (1 948 → 1 005 lignes).
+
 ## Hors modules (limites connues)
 
 - **dbt** : pas de module `data`. `pipx:dbt-postgres` 1.11.0 figerait un graphe de 1 929 lignes mais résout dbt-core 1.12.0 ; `pipx:dbt-core` 1.12.8 avec `uvx_args = "--with dbt-postgres==1.11.0"` s'installe (testé) mais mise n'écrit aucun graphe et `mise lock --check` échoue. dbt reste installé par le `requirements.txt` d'Orilue ; le profil `agent-data` fournit python et uv.
-- **semgrep** : 1.189.0 en pipx demande un graphe de 1 948 lignes (au-delà du plafond de PR). Il reste installé par les CI des dépôts.

@@ -5,6 +5,7 @@ import sys
 import tomllib
 
 EXACT = re.compile(r"^\d+(\.\d+){0,3}$")  # 1.2.3 ; 3.12 (python) ; 2026.12.2
+ALLOWED_OPTIONS = {"version", "python"}
 seen: dict[str, str] = {}
 bad = 0
 for path in sys.argv[1:]:
@@ -14,10 +15,18 @@ for path in sys.argv[1:]:
     if extra:
         print(f"FAIL {path} : sections interdites {sorted(extra)}")
         bad += 1
-    for tool, version in data.get("tools", {}).items():
+    for tool, spec in data.get("tools", {}).items():
+        # Forme table admise si `version` est épinglée et les options en liste blanche
+        # (refus de postinstall, uvx_args, etc., qui exécutent du shell ou changent l'index).
+        version = spec.get("version") if isinstance(spec, dict) else spec
+        if isinstance(spec, dict) and set(spec) - ALLOWED_OPTIONS:
+            print(
+                f"FAIL {path} : {tool} option non admise {sorted(set(spec) - ALLOWED_OPTIONS)}"
+            )
+            bad += 1
         if not isinstance(version, str) or not EXACT.match(version):
             print(
-                f"FAIL {path} : {tool} doit avoir une version épinglée, trouvé {version!r}"
+                f"FAIL {path} : {tool} doit avoir une version épinglée, trouvé {spec!r}"
             )
             bad += 1
         if tool in seen:

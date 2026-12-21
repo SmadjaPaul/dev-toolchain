@@ -1,3 +1,5 @@
 # Analyses de sécurité des dépôts (Atlas, agent-harness, kube-ops). Une seule version par outil.
 [tools]
 osv-scanner = "2.7.1"
+# semgrep : Python privé 3.12, graphe uv figé dans .mise/locks.
+"pipx:semgrep" = { version = "1.189.0", python = "3.12" }
