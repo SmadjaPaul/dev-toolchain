@@ -12,7 +12,7 @@ Outils de développement partagés (mise) pour le Mac, les workers du cluster et
 | Profil | Modules | Pour |
 |---|---|---|
 | `agent-base` | base, python | agent généraliste |
-| `agent-data` | base, python (+ `data` à venir) | data platform (Orilue) |
+| `agent-data` | base, python, data | data platform (Orilue) |
 | `agent-infra` | base, kube, iac, doppler, ci, gcp, oracle, node, cloudflare, security | cluster, IaC, cloud |
 | `agent-go` | base, go, security | providers Terraform |
 | `agent-web` | base, node, cloudflare | sites, wrangler |
@@ -55,8 +55,8 @@ Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du d
 
 ## Graphes uv : Python privé épinglé
 
-Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte (3.10, 3.11, PyPy…), et l'installation prend le Python présent. L'option `python = "3.12"` donne à l'outil un Python privé et fige `requires-python = "==3.12.*"` : le graphe est plus court et ne dépend plus du profil. Le lock fige les paquets Python, pas le binaire de l'interpréteur privé (micro-version choisie à l'installation). Appliqué à semgrep 1.189.0 (1 948 → 1 005 lignes).
+Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte (3.10, 3.11, PyPy…), et l'installation prend le Python présent. L'option `python = "3.12"` donne à l'outil un Python privé et fige `requires-python = "==3.12.*"` : le graphe est plus court et ne dépend plus du profil. Le lock fige les paquets Python, pas le binaire de l'interpréteur privé (micro-version choisie à l'installation). Appliqué à semgrep 1.189.0 (1 948 → 1 005 lignes) et à dbt-postgres 1.11.0 (1 929 → 878 lignes).
 
-## Hors modules (limites connues)
+## dbt (module `data`)
 
-- **dbt** : pas de module `data`. `pipx:dbt-postgres` 1.11.0 figerait un graphe de 1 929 lignes mais résout dbt-core 1.12.0 ; `pipx:dbt-core` 1.12.8 avec `uvx_args = "--with dbt-postgres==1.11.0"` s'installe (testé) mais mise n'écrit aucun graphe et `mise lock --check` échoue. dbt reste installé par le `requirements.txt` d'Orilue ; le profil `agent-data` fournit python et uv.
+`"pipx:dbt-postgres" = { version = "1.11.0", python = "3.12", expose = ["dbt-core"] }` : `expose` met sur le `PATH` l'exécutable `dbt`, qui vient de dbt-core (dbt-postgres n'en a pas). Le graphe résout **dbt-core 1.12.0** : toutes les versions 1.12.1 à 1.12.8 dépendent de `dbt-core-experimental-parser`, publié seulement en sdist dont le build télécharge un binaire. mise refuse un graphe sans wheel (`Python graph locks require wheels`), et ce téléchargement échapperait au lock. dbt-core 1.12.0 tire ce parser en version alpha 2.0.0a4, la dernière publiée avec des wheels (épinglée par hash). Orilue installe encore dbt-core 1.12.8 par son `requirements.txt` : l'aligner sur ce profil est la tranche suivante de PLT-925.

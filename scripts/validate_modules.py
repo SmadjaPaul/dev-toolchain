@@ -5,7 +5,7 @@ import sys
 import tomllib
 
 EXACT = re.compile(r"^\d+(\.\d+){0,3}$")  # 1.2.3 ; 3.12 (python) ; 2026.12.2
-ALLOWED_OPTIONS = {"version", "python"}
+ALLOWED_OPTIONS = {"version", "python", "expose"}
 seen: dict[str, str] = {}
 bad = 0
 for path in sys.argv[1:]:
