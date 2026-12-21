@@ -53,9 +53,9 @@ Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du d
 
 `bash scripts/check.sh` (hors ligne) : modules, lock sur trois plateformes, profils synchrones et résolubles. PostgreSQL n'est pas fourni par mise : il vient d'un service (CI) ou d'un conteneur.
 
-## Graphes uv réduits aux trois plateformes
+## Graphes uv : Python privé épinglé
 
-mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les plateformes (Windows, PyPy, Python 3.10…). `bash scripts/uv-lock-platforms.sh .mise/locks/pipx-<outil>/<version>` le réduit à `linux-x64`, `linux-arm64`, `macos-arm64` et Python >= 3.12 (même date `exclude-newer`), puis `mise run lock` accepte le graphe édité. Appliqué à semgrep 1.189.0 (1 948 → 1 149 lignes). À relancer après chaque montée de version de l'outil.
+Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte (3.10, 3.11, PyPy…), et l'installation prend le Python présent. L'option `python = "3.12"` donne à l'outil un Python privé et fige `requires-python = "==3.12.*"` : le graphe est plus court et ne dépend plus du profil. Appliqué à semgrep 1.189.0 (1 948 → 1 005 lignes).
 
 ## Hors modules (limites connues)
 

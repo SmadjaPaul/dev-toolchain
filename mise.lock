@@ -552,7 +552,10 @@ uv = { path = ".mise/locks/pipx-oci-cli/3.99.0", digest = "sha256:38817fe2129417
 version = "1.189.0"
 backend = "pipx:semgrep"
 specifiers = ["1.189.0"]
-uv = { path = ".mise/locks/pipx-semgrep/1.189.0", digest = "sha256:26044a9f3416d3bdd9c2dd1304dc791bc168fdc687293e91584b3747e21e69b1" }
+uv = { path = ".mise/locks/pipx-semgrep/1.189.0~40a6370a", digest = "sha256:c220b451de26b8e02bc2bdbeea8bb2de5a77b9c2d94251b548ef587560438eb3" }
+
+[tools."pipx:semgrep".options]
+python = "3.12"
 
 [[tools.pre-commit]]
 version = "4.7.0"

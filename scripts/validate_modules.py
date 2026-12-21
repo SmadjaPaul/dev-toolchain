@@ -14,10 +14,12 @@ for path in sys.argv[1:]:
     if extra:
         print(f"FAIL {path} : sections interdites {sorted(extra)}")
         bad += 1
-    for tool, version in data.get("tools", {}).items():
+    for tool, spec in data.get("tools", {}).items():
+        # Forme table admise (options mise, ex. python = "3.12") si `version` est épinglée.
+        version = spec.get("version") if isinstance(spec, dict) else spec
         if not isinstance(version, str) or not EXACT.match(version):
             print(
-                f"FAIL {path} : {tool} doit avoir une version épinglée, trouvé {version!r}"
+                f"FAIL {path} : {tool} doit avoir une version épinglée, trouvé {spec!r}"
             )
             bad += 1
         if tool in seen:
