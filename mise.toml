@@ -15,6 +15,7 @@ include = [
   "modules/ci.toml",
   "modules/go.toml",
   "modules/security.toml",
+  "modules/data.toml",
 ]
 
 [settings]

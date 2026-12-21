@@ -1,4 +1,4 @@
-# Python et son gestionnaire. dbt n'est pas dans ce module.
+# Python et son gestionnaire. dbt est dans le module data.
 [tools]
 python = "3.12"
 uv = "0.13.17"

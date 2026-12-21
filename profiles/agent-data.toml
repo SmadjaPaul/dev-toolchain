@@ -1,5 +1,5 @@
 # Profil agent-data : GÉNÉRÉ par scripts/profiles.py --write depuis profiles.toml. Ne pas éditer.
-# Modules : base, python
+# Modules : base, python, data
 [tools]
 "just" = "1.59.0"
 "gh" = "2.108.0"
@@ -17,3 +17,4 @@
 "python" = "3.12"
 "uv" = "0.13.17"
 "ruff" = "0.17.8"
+"pipx:dbt-postgres" = { version = "1.11.0", python = "3.12", expose = ["dbt-core"] }

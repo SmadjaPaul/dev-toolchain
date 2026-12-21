@@ -542,6 +542,16 @@ backend = "pipx:ansible-core"
 specifiers = ["2.21.7"]
 uv = { path = ".mise/locks/pipx-ansible-core/2.21.7", digest = "sha256:2e8799d2af8df24540f082e8326da410be9dc279f80d6b4ecc40465ba193d54f" }
 
+[[tools."pipx:dbt-postgres"]]
+version = "1.11.0"
+backend = "pipx:dbt-postgres"
+specifiers = ["1.11.0"]
+uv = { path = ".mise/locks/pipx-dbt-postgres/1.11.0~c59785ef", digest = "sha256:c4d85c46b1fe2ac7ac2819febfc7fff3cacc0926cf5b975a0b88963f966a5877" }
+
+[tools."pipx:dbt-postgres".options]
+expose = '["dbt-core"]'
+python = "3.12"
+
 [[tools."pipx:oci-cli"]]
 version = "3.99.0"
 backend = "pipx:oci-cli"
