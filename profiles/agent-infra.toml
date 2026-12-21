@@ -43,3 +43,4 @@
 "node" = "26.15.0"
 "npm:wrangler" = "4.176.0"
 "osv-scanner" = "2.7.1"
+"pipx:semgrep" = "1.189.0"

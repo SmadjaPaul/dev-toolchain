@@ -1,3 +1,5 @@
 # Analyses de sécurité des dépôts (Atlas, agent-harness, kube-ops). Une seule version par outil.
 [tools]
 osv-scanner = "2.7.1"
+# semgrep : graphe uv réduit aux trois plateformes (scripts/uv-lock-platforms.sh).
+"pipx:semgrep" = "1.189.0"
