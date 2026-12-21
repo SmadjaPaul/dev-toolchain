@@ -1,3 +1,4 @@
-# Data platform (Orilue) : dbt et son adaptateur PostgreSQL. `dbt` vient de dbt-core (expose).
+# Data platform (Orilue) : dbt v2 (Core, Apache 2.0), binaire des releases GitHub.
+# PostgreSQL y est expérimental : DBT_ALLOW_EXPERIMENTAL_ADAPTERS=true. macOS : voir scripts/dbt-adbc-macos.sh.
 [tools]
-"pipx:dbt-postgres" = { version = "1.11.0", python = "3.12", expose = ["dbt-core"] }
+"github:dbt-labs/dbt" = "2.0.15"
