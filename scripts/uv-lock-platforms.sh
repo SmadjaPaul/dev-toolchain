@@ -15,7 +15,8 @@ test -n "$exclude_newer"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-cp "$dir/pyproject.toml" "$dir/uv.lock" "$tmp/"
+# Résolution neuve (sans reprendre les versions de l'ancien graphe), à la même date exclude-newer.
+cp "$dir/pyproject.toml" "$tmp/"
 cat >> "$tmp/pyproject.toml" <<'EOF'
 
 [tool.uv]
