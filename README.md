@@ -55,8 +55,13 @@ Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du d
 
 ## Graphes uv : Python privé épinglé
 
-Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte (3.10, 3.11, PyPy…), et l'installation prend le Python présent. L'option `python = "3.12"` donne à l'outil un Python privé et fige `requires-python = "==3.12.*"` : le graphe est plus court et ne dépend plus du profil. Le lock fige les paquets Python, pas le binaire de l'interpréteur privé (micro-version choisie à l'installation). Appliqué à semgrep 1.189.0 (1 948 → 1 005 lignes) et à dbt-postgres 1.11.0 (1 929 → 878 lignes).
+Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte (3.10, 3.11, PyPy…), et l'installation prend le Python présent. L'option `python = "3.12"` donne à l'outil un Python privé et fige `requires-python = "==3.12.*"` : le graphe est plus court et ne dépend plus du profil. Le lock fige les paquets Python, pas le binaire de l'interpréteur privé (micro-version choisie à l'installation). Appliqué à semgrep 1.189.0 (1 948 → 1 005 lignes).
 
 ## dbt (module `data`)
 
-`"pipx:dbt-postgres" = { version = "1.11.0", python = "3.12", expose = ["dbt-core"] }` : `expose` met sur le `PATH` l'exécutable `dbt`, qui vient de dbt-core (dbt-postgres n'en a pas). Le graphe résout **dbt-core 1.12.0** : toutes les versions 1.12.1 à 1.12.8 dépendent de `dbt-core-experimental-parser`, publié seulement en sdist dont le build télécharge un binaire. mise refuse un graphe sans wheel (`Python graph locks require wheels`), et ce téléchargement échapperait au lock. dbt-core 1.12.0 tire ce parser en version alpha 2.0.0a4, la dernière publiée avec des wheels (épinglée par hash). Orilue installe encore dbt-core 1.12.8 par son `requirements.txt` : l'aligner sur ce profil est la tranche suivante de PLT-925.
+`"github:dbt-labs/dbt"` : dbt v2 Core (Apache 2.0), binaire unique des releases GitHub, empreinte dans `mise.lock`. Plus de Python pour dbt.
+
+- **PostgreSQL est un adaptateur expérimental** en v2 : le consommateur pose `DBT_ALLOW_EXPERIMENTAL_ADAPTERS=true`.
+- **Pilote** : au premier lancement, dbt télécharge ses pilotes (PostgreSQL ; DuckDB pour `docs generate`) depuis `public.cdn.getdbt.com` (hors `mise.lock`) : le réseau doit l'autoriser.
+- **macOS arm64** : ce pilote est mal lié et fait planter dbt. Lancer `bash scripts/dbt-adbc-macos.sh` depuis un clone de dev-toolchain (le profil inclus par `git::` n'apporte pas le script), et le relancer si le cache de dbt est vidé. Le pilote Linux n'a pas ce défaut de symboles (vérifié par inspection, pas à l'exécution).
+- **Migration depuis la 1.x** : `require-dbt-version` en `>=2.0.0`, connexion en TCP (pas de socket Unix), `docs generate --write-catalog` pour obtenir `catalog.json`.

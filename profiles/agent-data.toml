@@ -17,4 +17,4 @@
 "python" = "3.12"
 "uv" = "0.13.17"
 "ruff" = "0.17.8"
-"pipx:dbt-postgres" = { version = "1.11.0", python = "3.12", expose = ["dbt-core"] }
+"github:dbt-labs/dbt" = "2.0.15"

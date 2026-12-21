@@ -226,6 +226,29 @@ url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_ar
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606479"
 provenance = "github-attestations"
 
+[[tools."github:dbt-labs/dbt"]]
+version = "2.0.15"
+backend = "github:dbt-labs/dbt"
+specifiers = ["2.0.15"]
+
+[tools."github:dbt-labs/dbt"."platforms.linux-arm64"]
+checksum = "sha256:4f19648b2b74ac54af3108826834b13c129b2aba946f007452f521e5cf3a3e6b"
+checksum_source = "mise-versions"
+url = "https://github.com/dbt-labs/dbt/releases/download/v2.0.15/dbt-core-2.0.15-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/dbt-labs/dbt/releases/assets/826573823"
+
+[tools."github:dbt-labs/dbt"."platforms.linux-x64"]
+checksum = "sha256:0c27494f3d8e0c9aa8cc5ab6d1329503fff5d9ac3f4478d8e119b8409225f0c2"
+checksum_source = "mise-versions"
+url = "https://github.com/dbt-labs/dbt/releases/download/v2.0.15/dbt-core-2.0.15-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/dbt-labs/dbt/releases/assets/826573845"
+
+[tools."github:dbt-labs/dbt"."platforms.macos-arm64"]
+checksum = "sha256:f26d28a458c85a5a3680449e1cdab84fe5146aa454f17776d6451b7ce3b3f293"
+checksum_source = "mise-versions"
+url = "https://github.com/dbt-labs/dbt/releases/download/v2.0.15/dbt-core-2.0.15-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/dbt-labs/dbt/releases/assets/826573726"
+
 [[tools.gitleaks]]
 version = "8.30.1"
 backend = "aqua:gitleaks/gitleaks"
@@ -541,16 +564,6 @@ version = "2.21.7"
 backend = "pipx:ansible-core"
 specifiers = ["2.21.7"]
 uv = { path = ".mise/locks/pipx-ansible-core/2.21.7", digest = "sha256:2e8799d2af8df24540f082e8326da410be9dc279f80d6b4ecc40465ba193d54f" }
-
-[[tools."pipx:dbt-postgres"]]
-version = "1.11.0"
-backend = "pipx:dbt-postgres"
-specifiers = ["1.11.0"]
-uv = { path = ".mise/locks/pipx-dbt-postgres/1.11.0~c59785ef", digest = "sha256:c4d85c46b1fe2ac7ac2819febfc7fff3cacc0926cf5b975a0b88963f966a5877" }
-
-[tools."pipx:dbt-postgres".options]
-expose = '["dbt-core"]'
-python = "3.12"
 
 [[tools."pipx:oci-cli"]]
 version = "3.99.0"
