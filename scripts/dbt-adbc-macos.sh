@@ -5,7 +5,7 @@
 # Sans effet ailleurs. À relancer si le cache est vidé. À retirer quand le pilote de dbt sera sain.
 set -euo pipefail
 
-DBT_VERSION=2.0.15 # doit suivre modules/data.toml (contrôlé par check.sh)
+DBT_VERSION=2.0.15 # doit suivre modules/data.toml (contrôlé par check.sh). À chaque montée, revérifier DRIVER.
 DRIVER=libadbc_driver_postgresql-0.21.0+dbt0.21.0.dylib # nom attendu par ce dbt
 URL=https://files.pythonhosted.org/packages/04/2f/79e0e9b471293320a79805a6dd77199ceaf8d73789dce35af5959b2db778/adbc_driver_postgresql-1.13.0-py3-none-macosx_11_0_arm64.whl
 SHA256=7981ae7c5ecd7ba4c649cd00a96e81cf0e39475d3fa472901c5fd19b4e9de4a8
