@@ -26,6 +26,7 @@ environments = [
   "sys_platform == 'darwin' and platform_machine == 'arm64' and python_full_version >= '3.12'",
 ]
 EOF
-uv lock --quiet --project "$tmp" --exclude-newer "$exclude_newer"
+# --no-build comme mise : un graphe Python verrouillé n'accepte que des wheels.
+uv lock --quiet --no-build --project "$tmp" --exclude-newer "$exclude_newer"
 cp "$tmp/uv.lock" "$dir/uv.lock"
 echo "UV_LOCK_PLATFORMS=PASS $dir ($(wc -l < "$dir/uv.lock") lignes)"
