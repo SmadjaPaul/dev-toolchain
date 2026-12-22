@@ -1,6 +1,7 @@
-# Kubernetes : lecture et déploiement. kubectl suit le cluster à un cran de version près.
+# Kubernetes : lecture et déploiement. kubectl suit le cluster (1.36) à un cran de version mineure près :
+# 1.37 au plus tant que le cluster reste en 1.36.
 [tools]
-kubectl = "1.38.0"
+kubectl = "1.37.4"
 helm = "4.3.3"
 kustomize = "5.8.3"
 k9s = "0.60.0"

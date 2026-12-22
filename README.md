@@ -55,7 +55,9 @@ Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du d
 
 ## Graphes uv : Python privé épinglé
 
-Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte (3.10, 3.11, PyPy…), et l'installation prend le Python présent. L'option `python = "3.12"` donne à l'outil un Python privé et fige `requires-python = "==3.12.*"` : le graphe est plus court et ne dépend plus du profil. Le lock fige les paquets Python, pas le binaire de l'interpréteur privé (micro-version choisie à l'installation). Appliqué à semgrep 1.189.0 (1 948 → 1 005 lignes).
+Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les versions de Python que le paquet accepte, et l'installation prend le Python du profil. Un outil dont une dépendance n'a pas encore de paquet binaire pour ce Python échoue alors à l'installation. L'option `python = "3.14"` donne à l'outil un Python privé et fige `requires-python = "==3.14.*"` : le graphe est plus court et ne dépend plus du profil. `mise.lock` porte aussi la micro-version et l'empreinte de ce Python privé.
+
+Appliqué à semgrep, oci-cli, ansible-core et yamllint, avec une seule version privée (3.14). À retirer outil par outil quand il s'installe avec le Python du module `python`.
 
 ## dbt (module `data`)
 
