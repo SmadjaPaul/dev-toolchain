@@ -9,6 +9,7 @@ export MISE_TRUSTED_CONFIG_PATHS="$tmp" MISE_CEILING_PATHS="$tmp" MISE_AUTO_INST
 for file in profiles/*.toml; do
   profile="$(basename "$file" .toml)"
   uvx copier@9.19.1 copy --quiet --defaults --vcs-ref HEAD --data "profil=$profile" . "$tmp/$profile"
+  grep -qx "# Source : dev-toolchain @ $(git rev-parse HEAD)" "$tmp/$profile/.config/mise/config.toml"
   mise -C "$tmp/$profile" lock --check >/dev/null
   diff <(grep -c '^"' "$file") <(mise -C "$tmp/$profile" ls --current --local --no-header 2>/dev/null | wc -l | tr -d ' ')
   # Aucun graphe manquant ni en trop : ce sont exactement ceux que cite le lock du profil.

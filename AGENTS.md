@@ -33,7 +33,8 @@ sont pas répétées ici.
 
 - `include` de mise accepte `[tools]`, `[env]`, `[vars]`, `[hooks]` et `[bootstrap]` ; il refuse `[tasks]` et `[settings]`. Chaque consommateur définit donc ses propres réglages et tâches.
 - Changer une version : dans `modules/*.toml` seulement, puis `python3 -I scripts/profiles.py --write` et `mise run lock`.
-- Un dépôt suit un tag par copier et Renovate (README, « Brancher un dépôt »). L'image CI et le Mac épinglent un SHA complet, jamais une branche.
+- Un dépôt suit un tag par copier et Renovate (README, « Brancher un dépôt ») ; son `.config/mise/config.toml` cite le SHA complet du tag. L'image CI et le Mac épinglent un SHA complet. Personne ne suit une branche. Règle : D-2026-12-22-02 (homelab-infra#1126), qui protège aussi les tags `v*` et `main` par des règles GitHub.
+- Ne pas renommer `.github/workflows/ci.yml` : le tag vient de `run_number`, qui repartirait à 1. Les nouveaux tags seraient plus bas que les anciens, et plus personne ne recevrait de mise à jour.
 - Le lock vérifie les téléchargements, pas les installations présentes : prouver une installation avec un dossier de données vide.
 - Les backends `pipx:` et `npm:` (oci-cli, wrangler) sont figés par des fichiers `.mise/locks/` (uv, aube), à commiter avec `mise.lock`. Générer le lock avec uv 0.12.10 ou plus (`mise install uv` d'abord), sinon mise laisse l'entrée sans graphe de dépendances et `mise lock --check` échoue. Pour un nouvel outil `pipx:`, préférer l'option `python = "3.14"` (Python privé, graphe plus court ; voir README).
 - Aucun secret ici. Les secrets passent par les tâches des dépôts consommateurs (`secrets = [...]`, fnox).
