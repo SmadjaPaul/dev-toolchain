@@ -375,6 +375,26 @@ checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831091"
 
+[[tools.kcl]]
+version = "0.11.2"
+backend = "aqua:kcl-lang/cli"
+specifiers = ["0.11.2"]
+
+[tools.kcl."platforms.linux-arm64"]
+checksum = "sha256:ef0f5db5e3cd14c3c3528cfeb8f95574ae5fba0d25b471733500e3a6aa97a287"
+url = "https://github.com/kcl-lang/cli/releases/download/v0.11.2/kcl-v0.11.2-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/kcl-lang/cli/releases/assets/256289623"
+
+[tools.kcl."platforms.linux-x64"]
+checksum = "sha256:b4d66353a61f2f2bb6b6d904bd740b47d41168ef541bdb0491ced6b2a53a9f1b"
+url = "https://github.com/kcl-lang/cli/releases/download/v0.11.2/kcl-v0.11.2-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/kcl-lang/cli/releases/assets/256289621"
+
+[tools.kcl."platforms.macos-arm64"]
+checksum = "sha256:1b3dde52501f76cd8f873cb7784ce4c4360eb05675357765872e428f69de00c2"
+url = "https://github.com/kcl-lang/cli/releases/download/v0.11.2/kcl-v0.11.2-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/kcl-lang/cli/releases/assets/256289622"
+
 [[tools.kubeconform]]
 version = "0.8.0"
 backend = "aqua:yannh/kubeconform"
@@ -585,6 +605,29 @@ uv = { path = ".mise/locks/pipx-semgrep/1.190.0~134c6e35", digest = "sha256:cfd6
 
 [tools."pipx:semgrep".options]
 python = "3.14"
+
+[[tools.polaris]]
+version = "9.6.4"
+backend = "aqua:FairwindsOps/polaris"
+specifiers = ["9.6.4"]
+
+[tools.polaris."platforms.linux-arm64"]
+checksum = "sha256:3fe6ae6687b998bd2739c1cbf2f8ea9d138c0c259517462a663e951f46242f4a"
+checksum_source = "mise-versions"
+url = "https://github.com/FairwindsOps/polaris/releases/download/9.6.4/polaris_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/264819558"
+
+[tools.polaris."platforms.linux-x64"]
+checksum = "sha256:d6b1997b7d96383e9f86cc826f94b5555485bef8cbf38cd4acee8f3c3607c36e"
+checksum_source = "mise-versions"
+url = "https://github.com/FairwindsOps/polaris/releases/download/9.6.4/polaris_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/264819553"
+
+[tools.polaris."platforms.macos-arm64"]
+checksum = "sha256:336667992180ecfefcbc49d3284c538a8fb6f26ed7e3733fb5e859ce87ae1b7b"
+checksum_source = "mise-versions"
+url = "https://github.com/FairwindsOps/polaris/releases/download/9.6.4/polaris_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/264819552"
 
 [[tools.pre-commit]]
 version = "4.7.0"
@@ -1004,3 +1047,23 @@ checksum = "sha256:6efed18c4539a663fd3c851a2be9533fd8456c4e646d9416206da059154a0
 url = "https://github.com/zizmorcore/zizmor/releases/download/v1.32.0/zizmor-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/703541933"
 provenance = "github-attestations"
+
+[[tools.zoxide]]
+version = "0.9.4"
+backend = "aqua:ajeetdsouza/zoxide"
+specifiers = ["0.9.4"]
+
+[tools.zoxide."platforms.linux-arm64"]
+checksum = "sha256:65df93b887b58f3db83c62505f5d5e95183745e330683a1767af064a5fa2f133"
+url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.4/zoxide-0.9.4-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/152663806"
+
+[tools.zoxide."platforms.linux-x64"]
+checksum = "sha256:fbc22c115a252f9a5c73301e35ed695810d020126b126c3d0e47f0b31f2255a0"
+url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.4/zoxide-0.9.4-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/152663762"
+
+[tools.zoxide."platforms.macos-arm64"]
+checksum = "sha256:19e9bcffcf2b3eb7afba41bdaa56db53bdf2211249868d833fe124e9e791e8b6"
+url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.9.4/zoxide-0.9.4-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/152663824"

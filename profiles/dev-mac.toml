@@ -1,5 +1,5 @@
 # Profil dev-mac : GÉNÉRÉ par scripts/profiles.py --write depuis profiles.toml. Ne pas éditer.
-# Modules : base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler
+# Modules : base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler, mac
 [tools]
 "just" = "1.59.0"
 "gh" = "2.108.0"
@@ -38,3 +38,6 @@
 "npm:wrangler" = "4.176.0"
 "doppler" = "3.77.1"
 "fnox" = "1.53.0"
+"kcl" = "0.11.2"
+"polaris" = "9.6.4"
+"zoxide" = "0.9.4"

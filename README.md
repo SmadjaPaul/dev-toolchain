@@ -18,7 +18,7 @@ Outils de développement partagés (mise) pour le Mac, les workers du cluster et
 | `agent-check` | base, python, security | contrôles d'un dépôt de documentation et de scripts (Atlas) |
 | `agent-web` | base, node, cloudflare | sites, wrangler |
 | `ci` | ci, python | jobs de contrôle CI |
-| `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler | poste de Paul |
+| `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler, mac | poste de Paul |
 
 Rust n'est que dans `dev-mac` : aucun dépôt ne compile de Rust (providers en Go), `check.sh` l'impose.
 Un profil qui porte un outil `pipx:` porte aussi `python`, pour uv : avec l'uv trop ancien d'une machine, l'installation verrouillée échoue. `check.sh` l'impose.

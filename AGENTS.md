@@ -22,7 +22,7 @@ sont pas répétées ici.
 
 ## Carte du dépôt
 
-- `modules/*.toml` : un module par domaine d'outils (base, node, python, rust, kube, iac, gcp, oracle, cloudflare, doppler, ci, go, security, data). Uniquement `[tools]`, versions épinglées, aucun outil dans deux modules.
+- `modules/*.toml` : un module par domaine d'outils (base, node, python, rust, kube, iac, gcp, oracle, cloudflare, doppler, ci, go, security, data, mac). Uniquement `[tools]`, versions épinglées, aucun outil dans deux modules.
 - `profiles.toml` et `profiles/` : profils d'agent (générés, voir README).
 - `mise.toml` : `[settings]`, tâches, puis tous les outils à plat (partie générée par `scripts/profiles.py --write`).
 - `copier.yml` et `consommateur/` : gabarit posé dans les dépôts qui suivent ce dépôt.

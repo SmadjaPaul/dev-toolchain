@@ -9,4 +9,4 @@ agent-go = ["base", "python", "go", "security"]                # providers Terra
 agent-check = ["base", "python", "security"]          # contrôles d'un dépôt de documentation et de scripts (Atlas)
 agent-web = ["base", "node", "cloudflare"]
 ci = ["ci", "python"]
-dev-mac = ["base", "kube", "iac", "python", "node", "rust", "gcp", "oracle", "cloudflare", "doppler"]  # le Mac, avec Rust
+dev-mac = ["base", "kube", "iac", "python", "node", "rust", "gcp", "oracle", "cloudflare", "doppler", "mac"]  # le Mac, avec Rust
