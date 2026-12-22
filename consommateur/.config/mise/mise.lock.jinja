@@ -1,0 +1,9 @@
+{#- Garde l'en-tête et les blocs dont l'outil et la version demandée sont dans le profil. -#}
+{%- set verrou %}{% include 'mise.lock' %}{% endset -%}
+{%- set blocs = verrou.replace('".mise/locks/', '"locks/').split('\n[[tools.') -%}
+{{ blocs[0] }}
+{%- for bloc in blocs[1:]
+    if '\n"' ~ bloc.split(']]')[0].strip('"') ~ '" = ' in outils
+    and '"' ~ bloc.split('specifiers = ["')[1].split('"')[0] ~ '"' in outils %}
+[[tools.{{ bloc }}
+{%- endfor -%}

@@ -1,5 +1,5 @@
 # Profil ci : GÉNÉRÉ par scripts/profiles.py --write depuis profiles.toml. Ne pas éditer.
-# Modules : ci
+# Modules : ci, python
 [tools]
 "terraform" = "1.17.3"
 "yamllint" = { version = "1.35", python = "3.14" }
@@ -9,3 +9,6 @@
 "vale" = "3.32.0"
 "prek" = "0.6.1"
 "ruby" = "4.0.10"
+"python" = "3.15.3"
+"uv" = "0.14.0"
+"ruff" = "0.17.8"

@@ -56,3 +56,33 @@ jobs:
           set -euo pipefail
           mise install
           mise ls --current
+      - name: Pose par copier dans un dépôt vide
+        env:
+          MISE_DATA_DIR: ${{ runner.temp }}/mise-data
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: MISE_TRUSTED_CONFIG_PATHS="$PWD" mise exec -- bash scripts/test-copier.sh
+
+  # Un tag par changement utile sur main, après une CI verte : Renovate le propose aux dépôts qui suivent le gabarit.
+  tag:
+    needs: ci
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.${{ github.run_number }}.0
+        run: |
+          set -euo pipefail
+          if last="$(git describe --tags --abbrev=0 --match 'v1.*' 2>/dev/null)" &&
+            git diff --quiet "$last" HEAD -- profiles mise.lock .mise copier.yml consommateur; then
+            echo "Rien de nouveau depuis $last"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+          fi

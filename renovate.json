@@ -1,17 +1,35 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests"
-  ],
+  "description": "PLT-925 : seul dépôt où Renovate monte les outils partagés. Aucune mise à jour n'attend une case à cocher, un créneau ou une limite de débit ; voir README, « Propagation ».",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "dependencyDashboard": true,
   "automerge": false,
   "timezone": "Europe/Paris",
-  "prConcurrentLimit": 4,
-  "prHourlyLimit": 2,
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
   "rangeStrategy": "pin",
-  "internalChecksFilter": "strict",
-  "labels": [
-    "dependencies"
+  "labels": ["dependencies"],
+  "mise": {
+    "managerFilePatterns": ["/^modules/[^/]+\\.toml$/", "/^profiles/[^/]+\\.toml$/"]
+  },
+  "packageRules": [
+    {
+      "description": "Correctifs et versions mineures : un seul lot, donc un seul mise.lock à relire.",
+      "matchManagers": ["mise"],
+      "matchUpdateTypes": ["patch", "minor", "pin"],
+      "groupName": "outils partagés"
+    },
+    {
+      "description": "Outils les plus exposés aux avis de sécurité : une PR par outil, pour ne pas dépendre du lot.",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["node", "python", "go", "uv", "actions/node-versions", "actions/python-versions", "golang/go", "astral-sh/uv"],
+      "groupName": null
+    },
+    {
+      "description": "Au plus un cran de version mineure au-dessus du cluster (1.36). À relever avec lui.",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["kubectl", "kubernetes/kubernetes"],
+      "allowedVersions": "<1.38"
+    }
   ]
 }

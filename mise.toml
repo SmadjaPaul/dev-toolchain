@@ -1,22 +1,6 @@
-# dev-toolchain (PLT-922) : racine qui assemble tous les modules et porte le lock.
-# Les consommateurs (Mac, workers, Optio) incluent les modules et copient mise.lock au SHA.
-# `include` n'accepte ni [settings] ni [tasks] : les réglages sont donc ici et dans chaque consommateur.
-include = [
-  "modules/base.toml",
-  "modules/node.toml",
-  "modules/python.toml",
-  "modules/rust.toml",
-  "modules/kube.toml",
-  "modules/iac.toml",
-  "modules/gcp.toml",
-  "modules/oracle.toml",
-  "modules/cloudflare.toml",
-  "modules/doppler.toml",
-  "modules/ci.toml",
-  "modules/go.toml",
-  "modules/security.toml",
-  "modules/data.toml",
-]
+# dev-toolchain : racine qui porte le lock et la liste à plat de tous les outils.
+# [tools], en fin de fichier, est généré depuis modules/*.toml. Il est à plat et non en `include`, pour que Renovate
+# régénère mise.lock : avec un `include` local, Renovate ne lance pas `mise lock` (voir README, « Propagation »).
 
 [settings]
 lockfile = true
@@ -29,3 +13,55 @@ run = "bash scripts/check.sh"
 [tasks.lock]
 description = "Régénère mise.lock pour les trois plateformes"
 run = "mise lock --platform linux-x64,linux-arm64,macos-arm64"
+
+# --- GÉNÉRÉ depuis modules/*.toml par scripts/profiles.py --write. Ne rien écrire dessous. ---
+[tools]
+"actionlint" = "1.7.12"
+"age" = "1.4.0"
+"argocd" = "3.6.7"
+"conftest" = "0.71.1"
+"doppler" = "3.77.1"
+"fd" = "10.5.2"
+"flux2" = "2.10.2"
+"fnox" = "1.53.0"
+"gcloud" = "596.0.0"
+"gh" = "2.108.0"
+"github:dbt-labs/dbt" = "2.0.15"
+"gitleaks" = "8.30.1"
+"go" = "1.26.12"
+"helm" = "4.3.3"
+"jq" = "1.8.2"
+"just" = "1.59.0"
+"k9s" = "0.60.0"
+"kubeconform" = "0.8.0"
+"kubectl" = "1.37.4"
+"kubectx" = "0.11.0"
+"kustomize" = "5.8.3"
+"kyverno" = "1.20.0"
+"markdownlint-cli2" = "0.14"
+"node" = "26.15.1"
+"npm:wrangler" = "4.176.0"
+"opentofu" = "1.13.11"
+"osv-scanner" = "2.8.1"
+"pipx:ansible-core" = { version = "2.21.7", python = "3.14" }
+"pipx:oci-cli" = { version = "3.99.0", python = "3.14" }
+"pipx:semgrep" = { version = "1.190.0", python = "3.14" }
+"pre-commit" = "4.7.0"
+"prek" = "0.6.1"
+"python" = "3.15.3"
+"ripgrep" = "16.0.0"
+"ruby" = "4.0.10"
+"ruff" = "0.17.8"
+"rust" = "1.100.1"
+"shellcheck" = "0.12.0"
+"shfmt" = "3.15.0"
+"sops" = "3.13.3"
+"talosctl" = "1.14.8"
+"terraform" = "1.17.3"
+"terraform-docs" = "0.25.1"
+"tflint" = "0.66.0"
+"uv" = "0.14.0"
+"vale" = "3.32.0"
+"yamllint" = { version = "1.35", python = "3.14" }
+"yq" = "4.55.1"
+"zizmor" = "1.32.0"

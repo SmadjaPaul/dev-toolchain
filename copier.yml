@@ -1,0 +1,22 @@
+# Gabarit copier : pose dans un dépôt le profil d'outils, son lock et les graphes uv/npm (README, « Brancher un dépôt »).
+# Aucune tâche ni extension : copier n'exécute rien ici, --trust est donc inutile.
+_min_copier_version: "9.0.0"
+_subdirectory: consommateur
+
+profil:
+  type: str
+  help: Nom d'un profil de profiles.toml
+
+outils: # calculé, jamais demandé ni enregistré
+  type: str
+  default: "{% include 'profiles/' ~ profil ~ '.toml' %}"
+  when: false
+
+# Graphes des seuls outils du profil. Un outil oublié ici est copié en trop, sans effet.
+_exclude:
+  - "{{ '' if 'pipx:ansible-core' in outils else 'pipx-ansible-core' }}"
+  - "{{ '' if 'pipx:oci-cli' in outils else 'pipx-oci-cli' }}"
+  - "{{ '' if 'pipx:semgrep' in outils else 'pipx-semgrep' }}"
+  - "{{ '' if 'npm:wrangler' in outils else 'npm-wrangler' }}"
+  - "{{ '' if 'yamllint' in outils else 'yamllint' }}"
+  - "{{ '' if 'markdownlint-cli2' in outils else 'markdownlint-cli2' }}"

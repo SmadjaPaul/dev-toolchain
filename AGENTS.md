@@ -24,14 +24,16 @@ sont pas répétées ici.
 
 - `modules/*.toml` : un module par domaine d'outils (base, node, python, rust, kube, iac, gcp, oracle, cloudflare, doppler, ci, go, security, data). Uniquement `[tools]`, versions épinglées, aucun outil dans deux modules.
 - `profiles.toml` et `profiles/` : profils d'agent (générés, voir README).
-- `mise.toml` : inclut tous les modules et porte `[settings]` (lock multi-plateforme).
+- `mise.toml` : `[settings]`, tâches, puis tous les outils à plat (partie générée par `scripts/profiles.py --write`).
+- `copier.yml` et `consommateur/` : gabarit posé dans les dépôts qui suivent ce dépôt.
 - `mise.lock` : versions, checksums et attestations par plateforme.
 - `scripts/` : contrôles hors ligne.
 
 ## Règles propres au dépôt
 
 - `include` de mise accepte `[tools]`, `[env]`, `[vars]`, `[hooks]` et `[bootstrap]` ; il refuse `[tasks]` et `[settings]`. Chaque consommateur définit donc ses propres réglages et tâches.
-- Un consommateur inclut un module avec un SHA complet (`git::…?ref=<sha>`) et copie `mise.lock` du même SHA, puis lance `mise install --locked`. Jamais une branche.
+- Changer une version : dans `modules/*.toml` seulement, puis `python3 -I scripts/profiles.py --write` et `mise run lock`.
+- Un dépôt suit un tag par copier et Renovate (README, « Brancher un dépôt »). L'image CI et le Mac épinglent un SHA complet, jamais une branche.
 - Le lock vérifie les téléchargements, pas les installations présentes : prouver une installation avec un dossier de données vide.
 - Les backends `pipx:` et `npm:` (oci-cli, wrangler) sont figés par des fichiers `.mise/locks/` (uv, aube), à commiter avec `mise.lock`. Générer le lock avec uv 0.12.10 ou plus (`mise install uv` d'abord), sinon mise laisse l'entrée sans graphe de dépendances et `mise lock --check` échoue. Pour un nouvel outil `pipx:`, préférer l'option `python = "3.14"` (Python privé, graphe plus court ; voir README).
 - Aucun secret ici. Les secrets passent par les tâches des dépôts consommateurs (`secrets = [...]`, fnox).

@@ -4,8 +4,9 @@
 [profiles]
 agent-base = ["base", "python"]
 agent-data = ["base", "python", "data"]              # Orilue : dbt v2
-agent-infra = ["base", "kube", "iac", "doppler", "ci", "gcp", "oracle", "node", "cloudflare", "security"]
-agent-go = ["base", "go", "security"]                # providers Terraform
+agent-infra = ["base", "python", "kube", "iac", "doppler", "ci", "gcp", "oracle", "node", "cloudflare", "security"]
+agent-go = ["base", "python", "go", "security"]                # providers Terraform
+agent-check = ["base", "python", "security"]          # contrôles d'un dépôt de documentation et de scripts (Atlas)
 agent-web = ["base", "node", "cloudflare"]
-ci = ["ci"]
+ci = ["ci", "python"]
 dev-mac = ["base", "kube", "iac", "python", "node", "rust", "gcp", "oracle", "cloudflare", "doppler"]  # le Mac, avec Rust
