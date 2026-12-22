@@ -16,6 +16,7 @@ Outils de développement partagés (mise) pour le Mac, les workers du cluster et
 | `agent-infra` | base, python, kube, iac, doppler, ci, gcp, oracle, node, cloudflare, security | cluster, IaC, cloud |
 | `agent-go` | base, python, go, security | providers Terraform |
 | `agent-check` | base, python, security | contrôles d'un dépôt de documentation et de scripts (Atlas) |
+| `agent-code` | base, python, node, security | dépôt de scripts Python et Node (agent-harness) |
 | `agent-web` | base, node, cloudflare | sites, wrangler |
 | `ci` | ci, python | jobs de contrôle CI |
 | `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler, mac | poste de Paul |
