@@ -399,21 +399,21 @@ url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform
 url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612680"
 
 [[tools.kubectl]]
-version = "1.38.0"
+version = "1.37.4"
 backend = "aqua:kubernetes/kubernetes/kubectl"
-specifiers = ["1.38.0"]
+specifiers = ["1.37.4"]
 
 [tools.kubectl."platforms.linux-arm64"]
-checksum = "sha256:221b7e17e75568a6b65f8c73e8c2db5392784c0083328b83e9c80e603817eee0"
-url = "https://dl.k8s.io/v1.38.0/bin/linux/arm64/kubectl"
+checksum = "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-x64"]
-checksum = "sha256:1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd"
-url = "https://dl.k8s.io/v1.38.0/bin/linux/amd64/kubectl"
+checksum = "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.macos-arm64"]
-checksum = "sha256:6a684d35df8804a63611144380b918cbcc0874a316f0c41917fbb1c167b2b978"
-url = "https://dl.k8s.io/v1.38.0/bin/darwin/arm64/kubectl"
+checksum = "sha256:8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70"
+url = "https://dl.k8s.io/v1.37.4/bin/darwin/arm64/kubectl"
 
 [[tools.kubectx]]
 version = "0.11.0"
@@ -537,48 +537,54 @@ url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176181"
 
 [[tools.osv-scanner]]
-version = "2.7.1"
+version = "2.8.1"
 backend = "aqua:google/osv-scanner"
-specifiers = ["2.7.1"]
+specifiers = ["2.8.1"]
 
 [tools.osv-scanner."platforms.linux-arm64"]
-checksum = "sha256:983d22fbad9724514e3fcc6acc83b5fa64c5ffa6b0d9f510028f22c1b223ff81"
+checksum = "sha256:883a9bd165b837e92a745ec87d7a307d663420009f553d1a78415a399a7d63fc"
 checksum_source = "mise-versions"
-url = "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_arm64"
-url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/726165576"
+url = "https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_arm64"
+url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/919886885"
 
 [tools.osv-scanner."platforms.linux-x64"]
-checksum = "sha256:fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"
+checksum = "sha256:57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f"
 checksum_source = "mise-versions"
-url = "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64"
-url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/726165286"
+url = "https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64"
+url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/919886681"
 
 [tools.osv-scanner."platforms.macos-arm64"]
-checksum = "sha256:b22c02877a811c8f78956e8643efa554932b7378f590d13f8e97d4e9448a29f3"
+checksum = "sha256:93c32a5854767fe0d99a5065ee082d9d9f62a20499b3dae2d0d7d21e62d84fe5"
 checksum_source = "mise-versions"
-url = "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_darwin_arm64"
-url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/726165290"
+url = "https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_darwin_arm64"
+url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/919886679"
 
 [[tools."pipx:ansible-core"]]
 version = "2.21.7"
 backend = "pipx:ansible-core"
 specifiers = ["2.21.7"]
-uv = { path = ".mise/locks/pipx-ansible-core/2.21.7", digest = "sha256:2e8799d2af8df24540f082e8326da410be9dc279f80d6b4ecc40465ba193d54f" }
+uv = { path = ".mise/locks/pipx-ansible-core/2.21.7~cbf9efaa", digest = "sha256:af437e0c9294800f3da2a47affd1b5ef2bf7e7c68c1600e37d27bab913f00c7f" }
+
+[tools."pipx:ansible-core".options]
+python = "3.14"
 
 [[tools."pipx:oci-cli"]]
 version = "3.99.0"
 backend = "pipx:oci-cli"
 specifiers = ["3.99.0"]
-uv = { path = ".mise/locks/pipx-oci-cli/3.99.0", digest = "sha256:38817fe2129417a369ff296d384571c7b809f0bcfb30fcd5e83889622cb0a52d" }
+uv = { path = ".mise/locks/pipx-oci-cli/3.99.0~c7dad785", digest = "sha256:a2ab0c3f8f5c7f0ddd0e21a1b3f5f39aad3f9b330c1387d40c21c13969e6af53" }
+
+[tools."pipx:oci-cli".options]
+python = "3.14"
 
 [[tools."pipx:semgrep"]]
-version = "1.189.0"
+version = "1.190.0"
 backend = "pipx:semgrep"
-specifiers = ["1.189.0"]
-uv = { path = ".mise/locks/pipx-semgrep/1.189.0~40a6370a", digest = "sha256:c220b451de26b8e02bc2bdbeea8bb2de5a77b9c2d94251b548ef587560438eb3" }
+specifiers = ["1.190.0"]
+uv = { path = ".mise/locks/pipx-semgrep/1.190.0~134c6e35", digest = "sha256:cfd67248634fc30c9cc8c94683db1287de3bc036da3b22b1ac740acfb619bfce" }
 
 [tools."pipx:semgrep".options]
-python = "3.12"
+python = "3.14"
 
 [[tools.pre-commit]]
 version = "4.7.0"
@@ -627,23 +633,43 @@ url_api = "https://api.github.com/repos/j178/prek/releases/assets/844591673"
 provenance = "github-attestations"
 
 [[tools.python]]
-version = "3.12.13"
+version = "3.15.3"
 backend = "core:python"
-specifiers = ["3.12"]
+specifiers = ["3.15.3"]
 
 [tools.python."platforms.linux-arm64"]
-checksum = "sha256:11e713ae1f969385907a76533cc554f6b2e3f1a84896009f91c3fc871034a170"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260807/cpython-3.12.13+20260807-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:f3cc37a6c2bc9e6e7b1dbae6c4b831a9c40721e06030b8421d0dc1669057e46d"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:506191be3ee7bd190a8834dcdc1b3bc70aab50608deccc711935aa007239cabd"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260807/cpython-3.12.13+20260807-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:8b24d2ebd7326059c68fabc9101526523421fc54b3a56e89e77b113111677da5"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:25baa97c65b3f0aa90e21131b4f9e80aef8899e8144006db8a9d2c1ab9e807e3"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260807/cpython-3.12.13+20260807-aarch64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz"
+provenance = "github-attestations"
+
+[[tools.python]]
+version = "3.14.11"
+backend = "core:python"
+specifiers = ["3.14"]
+
+[tools.python."platforms.linux-arm64"]
+checksum = "sha256:0d5e1d3b73331d78d11d2d8653f20fb6efb1ac2fac62845cd7fdd87dc2da2758"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+provenance = "github-attestations"
+
+[tools.python."platforms.linux-x64"]
+checksum = "sha256:af8720bd1e0d71d84f3da6cbf0d8ac93fc1bc381e868f173c880a3f134bd0b19"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+provenance = "github-attestations"
+
+[tools.python."platforms.macos-arm64"]
+checksum = "sha256:31560ea435133f1f81691492e56a84471e618ce242a835eb87e24c79c57c993c"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [[tools.ripgrep]]
@@ -879,56 +905,59 @@ url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets
 provenance = "github-attestations"
 
 [[tools.uv]]
-version = "0.13.17"
+version = "0.14.0"
 backend = "aqua:astral-sh/uv"
-specifiers = ["0.13.17"]
+specifiers = ["0.14.0"]
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:2eefc2d3869caf3d37b709ac7c06b5edf41fedae286a0c0d98f62ee20f8980b4"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583295"
+checksum = "sha256:8c02faed8eca1fba99194a9ee56c4795ff78d894bb28559cc2898257d7a88fef"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898257719"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:aed32e5d7f83da8d91dc5cd266791282eb2c4d0393ae825d26786d1cf72ac55c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583713"
+checksum = "sha256:5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898258101"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:12d7e5283a4107716389940d8b7b9eff3e5e8152edf3cf51b26d3a7b6736b4ab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583241"
+checksum = "sha256:9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898257654"
 provenance = "github-attestations"
 
 [[tools.vale]]
-version = "3.29.0"
+version = "3.32.0"
 backend = "aqua:vale-cli/vale"
-specifiers = ["3.29.0"]
+specifiers = ["3.32.0"]
 
 [tools.vale."platforms.linux-arm64"]
-checksum = "sha256:ffff63b3aaf97ca3c7e0a0c5226a8ddf7c21f21f1695e40461b0037d2189ba74"
+checksum = "sha256:5c51964e2cdac552a960603a66f08a9bc117843761dbafc579aa701390bfe7f3"
 checksum_source = "mise-versions"
-url = "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/796243519"
+url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887422969"
 
 [tools.vale."platforms.linux-x64"]
-checksum = "sha256:00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2f64"
+checksum = "sha256:2ef171fe912ba94b3d0c41460920140484704c78d5fcb21207b7279938124252"
 checksum_source = "mise-versions"
-url = "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_64-bit.tar.gz"
-url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/796243509"
+url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Linux_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887423066"
 
 [tools.vale."platforms.macos-arm64"]
-checksum = "sha256:62b0eb911aa9255ad4520afa5284d0b8a27f11eea5ffe40390a1eaaca9baab73"
+checksum = "sha256:890a9d03d22e3552f5086f456f6f9e87dd4d50ffb77619a113fe3410c32be260"
 checksum_source = "mise-versions"
-url = "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_macOS_arm64.tar.gz"
-url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/796243521"
+url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_macOS_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887422966"
 
 [[tools.yamllint]]
 version = "1.35.1"
 backend = "pypi:yamllint"
 specifiers = ["1.35"]
-uv = { path = ".mise/locks/yamllint/1.35.1", digest = "sha256:ce1ca7e19b48966864993b432844c221ac6c7ea9a50b10cca49375aa19ec27ad" }
+uv = { path = ".mise/locks/yamllint/1.35.1~647ee145", digest = "sha256:abbbb0229aeae4e0f1460bf86a9d503168822e81534753b008bf50b79fdfc876" }
+
+[tools.yamllint.options]
+python = "3.14"
 
 [[tools.yq]]
 version = "4.55.1"
