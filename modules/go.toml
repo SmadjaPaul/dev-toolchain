@@ -1,4 +1,4 @@
-# Go : providers Terraform (polyfin go.mod 1.24.0, aiostreams go.mod 1.26.12). 1.26.12 couvre les deux ;
+# Go : providers Terraform (polyfin, aiostreams). Une version récente couvre leurs go.mod ;
 # chaque dépôt garde son `go` de go.mod (GOTOOLCHAIN=local). goreleaser reste épinglé par le workflow de release.
 [tools]
 go = "1.27.5"
