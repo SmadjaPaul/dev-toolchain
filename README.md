@@ -18,7 +18,7 @@ Outils de développement partagés (mise) pour le Mac, les workers du cluster et
 | `agent-check` | base, python, security | contrôles d'un dépôt de documentation et de scripts (Atlas) |
 | `agent-web` | base, node, cloudflare | sites, wrangler |
 | `ci` | ci, python | jobs de contrôle CI |
-| `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler | poste de Paul |
+| `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler, mac | poste de Paul |
 
 Rust n'est que dans `dev-mac` : aucun dépôt ne compile de Rust (providers en Go), `check.sh` l'impose.
 Un profil qui porte un outil `pipx:` porte aussi `python`, pour uv : avec l'uv trop ancien d'une machine, l'installation verrouillée échoue. `check.sh` l'impose.
@@ -35,18 +35,19 @@ uvx copier@9.19.1 copy --data profil=agent-check https://github.com/SmadjaPaul/d
 1. Retirer de `mise.toml` les outils du profil. mise lit les deux fichiers.
 2. Commiter `.copier-answers.yml` et `.config/mise/`. Ne jamais les éditer à la main.
 3. Contrôler dans la CI du dépôt : `mise lock --check` (hors ligne), puis `mise install --locked`.
-4. Ajouter à `renovate.json` :
+4. Contrôler la provenance : le tag de `_commit` est sur `main` de ce dépôt, et le reposer avec copier dans un dossier vide redonne les mêmes fichiers. Ce contrôle vit dans le dépôt consommateur, jamais dans le gabarit : un faux gabarit pourrait le retirer, ou mentir dans `.copier-answers.yml`.
+5. Ajouter à `renovate.json` :
 
 ```json
 "packageRules": [
-  { "matchManagers": ["copier"], "prConcurrentLimit": 0, "prHourlyLimit": 0, "prPriority": 10 },
+  { "matchManagers": ["copier"], "allowedVersions": "/^v1\\.\\d+\\.0$/", "prConcurrentLimit": 0, "prHourlyLimit": 0, "prPriority": 10 },
   { "matchManagers": ["mise"], "matchFileNames": [".config/mise/**"], "enabled": false }
 ]
 ```
 
 **Outil propre au dépôt, ou exception de version** : le déclarer dans `mise.toml` avec sa raison en commentaire, puis `mise lock`. Il va dans le `mise.lock` de la racine et passe avant le profil. Les mises à jour du gabarit n'y touchent jamais.
 
-Le profil est copié et non inclus par `git::` : sans réseau ni cache, l'inclusion bloque toute commande mise, même avec les outils installés. Le Mac, qui a un cache permanent, garde `git::`.
+Le profil est copié et non inclus par `git::` : sans réseau ni cache, l'inclusion bloque toute commande mise, même avec les outils installés. Le Mac pose le profil `dev-mac` avec sa propre tâche, au SHA complet du dernier tag.
 
 ## Propagation
 
