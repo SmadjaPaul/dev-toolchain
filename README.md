@@ -13,25 +13,50 @@ Outils de développement partagés (mise) pour le Mac, les workers du cluster et
 |---|---|---|
 | `agent-base` | base, python | agent généraliste |
 | `agent-data` | base, python, data | data platform (Orilue) |
-| `agent-infra` | base, kube, iac, doppler, ci, gcp, oracle, node, cloudflare, security | cluster, IaC, cloud |
-| `agent-go` | base, go, security | providers Terraform |
+| `agent-infra` | base, python, kube, iac, doppler, ci, gcp, oracle, node, cloudflare, security | cluster, IaC, cloud |
+| `agent-go` | base, python, go, security | providers Terraform |
+| `agent-check` | base, python, security | contrôles d'un dépôt de documentation et de scripts (Atlas) |
 | `agent-web` | base, node, cloudflare | sites, wrangler |
-| `ci` | ci | jobs de contrôle CI |
+| `ci` | ci, python | jobs de contrôle CI |
 | `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler | poste de Paul |
 
 Rust n'est que dans `dev-mac` : aucun dépôt ne compile de Rust (providers en Go), `check.sh` l'impose.
+Un profil qui porte un outil `pipx:` porte aussi `python`, pour uv : avec l'uv trop ancien d'une machine, l'installation verrouillée échoue. `check.sh` l'impose.
 Ajouter un profil : une ligne dans `profiles.toml`, puis `--write`, puis commiter.
 
-## Utilisation par un dépôt consommateur
+## Brancher un dépôt
 
-Un seul include (SHA complet, jamais une branche), et le `mise.lock` du même SHA :
+Le gabarit [copier](https://copier.readthedocs.io) de ce dépôt pose le profil, son lock et ses graphes dans `.config/mise/`. Il n'exécute aucune commande.
 
-```toml
-include = ["git::https://github.com/SmadjaPaul/dev-toolchain.git//profiles/agent-data.toml?ref=<sha-complet>"]
-[settings]
-lockfile = true
-lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+```bash
+uvx copier@9.19.1 copy --data profil=agent-check https://github.com/SmadjaPaul/dev-toolchain.git .
 ```
+
+1. Retirer de `mise.toml` les outils du profil. mise lit les deux fichiers.
+2. Commiter `.copier-answers.yml` et `.config/mise/`. Ne jamais les éditer à la main.
+3. Contrôler dans la CI du dépôt : `mise lock --check` (hors ligne), puis `mise install --locked`.
+4. Ajouter à `renovate.json` :
+
+```json
+"packageRules": [
+  { "matchManagers": ["copier"], "prConcurrentLimit": 0, "prHourlyLimit": 0, "prPriority": 10 },
+  { "matchManagers": ["mise"], "matchFileNames": [".config/mise/**"], "enabled": false }
+]
+```
+
+**Outil propre au dépôt, ou exception de version** : le déclarer dans `mise.toml` avec sa raison en commentaire, puis `mise lock`. Il va dans le `mise.lock` de la racine et passe avant le profil. Les mises à jour du gabarit n'y touchent jamais.
+
+Le profil est copié et non inclus par `git::` : sans réseau ni cache, l'inclusion bloque toute commande mise, même avec les outils installés. Le Mac, qui a un cache permanent, garde `git::`.
+
+## Propagation
+
+1. Renovate monte les versions dans ce dépôt seulement. À la main : changer `modules/*.toml`, puis `python3 -I scripts/profiles.py --write` et `mise run lock`.
+2. Après la fusion et une CI verte, `main` reçoit un tag `v1.<n>.0`.
+3. Renovate ouvre dans chaque dépôt branché une PR vers ce tag : profil, lock et graphes ensemble.
+
+Ordre de fusion : l'image CI (kube-ops), puis les dépôts. L'ordre inverse fonctionne, mais chaque job retélécharge les outils changés. Un correctif de sécurité peut donc passer sans attendre l'image.
+
+Aucune montée n'attend une approbation, un créneau ou une limite de débit. La fusion reste manuelle. Limites : gcloud n'est pas suivi par Renovate ; kubectl est plafonné par la version du cluster ; une montée de dbt fait échouer `check.sh` tant que `scripts/dbt-adbc-macos.sh` n'est pas mis à jour.
 
 ## Choix du profil par un pod Optio ou un job ARC (proposition, non appliquée)
 
@@ -51,7 +76,7 @@ Dans un job ARC : même extrait, ou `include` du profil dans le `mise.toml` du d
 
 ## Contrôles
 
-`bash scripts/check.sh` (hors ligne) : modules, lock sur trois plateformes, profils synchrones et résolubles. PostgreSQL n'est pas fourni par mise : il vient d'un service (CI) ou d'un conteneur.
+`bash scripts/check.sh` (hors ligne) : modules, lock sur trois plateformes, profils synchrones et résolubles. `bash scripts/test-copier.sh` (réseau) : pose de chaque profil dans un dépôt vide. PostgreSQL n'est pas fourni par mise : il vient d'un service (CI) ou d'un conteneur.
 
 ## Graphes uv : Python privé épinglé
 

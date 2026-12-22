@@ -10,22 +10,14 @@ report() {
   if [ "$1" = FAIL ]; then failed=1; fi
 }
 
-# 1. Chaque module est inclus par mise.toml, et chaque inclusion existe.
-for f in modules/*.toml; do
-  if grep -qF "\"$f\"" mise.toml; then report PASS "module-inclus" "$f"; else report FAIL "module-inclus" "$f absent de mise.toml"; fi
-done
-while read -r inc; do
-  if [ -f "$inc" ]; then :; else report FAIL "inclusion" "$inc introuvable"; fi
-done < <(grep -oE '"modules/[^"]+\.toml"' mise.toml | tr -d '"')
-
-# 2. Contenu des modules : uniquement [tools], versions exactes (python en préfixe mineur toléré).
+# 1. Contenu des modules : uniquement [tools], versions exactes (python en préfixe mineur toléré).
 if python3 -I scripts/validate_modules.py modules/*.toml; then
   report PASS modules-valides "[tools] seulement, versions épinglées, pas de doublon entre modules"
 else
   report FAIL modules-valides "voir le détail ci-dessus"
 fi
 
-# 3. Le lock est cohérent avec la configuration, sur trois plateformes.
+# 2. Le lock est cohérent avec la configuration, sur trois plateformes.
 if [ -f mise.lock ]; then
   if mise lock --check >/dev/null 2>&1; then report PASS lock-a-jour "mise lock --check"; else report FAIL lock-a-jour "mise lock --check échoue : mise run lock"; fi
   for p in linux-x64 linux-arm64 macos-arm64; do
@@ -35,10 +27,10 @@ else
   report FAIL lock-present "mise.lock absent"
 fi
 
-# 3b. Profils (profiles.toml) : fichiers générés synchrones, outils dans le lock, résolution réelle de chacun.
+# 3. Racine et profils (profiles.toml) : fichiers générés synchrones, outils dans le lock, résolution réelle de chacun.
 if python3 -I scripts/profiles.py; then report PASS profils "tous les profils se résolvent"; else report FAIL profils "voir le détail ci-dessus"; fi
 
-# 3c. Le correctif macOS de dbt vise la version épinglée.
+# 3b. Le correctif macOS de dbt vise la version épinglée.
 v=$(sed -n 's/^"github:dbt-labs\/dbt" = "\(.*\)"$/\1/p' modules/data.toml)
 if grep -q "^DBT_VERSION=$v " scripts/dbt-adbc-macos.sh; then report PASS dbt-macos "$v"; else report FAIL dbt-macos "scripts/dbt-adbc-macos.sh ne suit pas dbt $v"; fi
 

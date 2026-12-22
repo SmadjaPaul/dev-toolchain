@@ -1,6 +1,6 @@
 """Profils d'agent : génération et contrôle.
 
-  python3 -I scripts/profiles.py --write   régénère profiles/<nom>.toml depuis profiles.toml
+  python3 -I scripts/profiles.py --write   régénère profiles/<nom>.toml et [tools] de mise.toml depuis les modules
   python3 -I scripts/profiles.py           contrôle (hors ligne) : fichiers synchrones, outils dans mise.lock,
                                            chaque profil se résout avec mise sur exactement ses outils.
 Sortie : lignes PASS/FAIL ; code 1 si un contrôle échoue.
@@ -52,6 +52,20 @@ def render(name: str, modules: list[str]) -> tuple[str, dict]:
     return "\n".join(lines) + "\n", tools
 
 
+MARK = "# --- GÉNÉRÉ depuis modules/*.toml par scripts/profiles.py --write. Ne rien écrire dessous. ---\n"
+
+
+def render_root() -> str:
+    """mise.toml racine : partie écrite à la main jusqu'à MARK, puis tous les outils à plat."""
+    manual, mark, _ = (ROOT / "mise.toml").read_text().partition(MARK)
+    if not mark:
+        sys.exit("FAIL mise.toml : ligne « GÉNÉRÉ » absente")
+    tools: dict = {}
+    for path in sorted((ROOT / "modules").glob("*.toml")):
+        tools |= load(path).get("tools", {})
+    return manual + MARK + "[tools]\n" + "".join(f"{json.dumps(t)} = {fmt(v)}\n" for t, v in sorted(tools.items()))
+
+
 profiles: dict[str, list[str]] = load(ROOT / "profiles.toml")["profiles"]
 
 if "--write" in sys.argv:
@@ -61,8 +75,14 @@ if "--write" in sys.argv:
             stale.unlink()
     for name, modules in profiles.items():
         (ROOT / "profiles" / f"{name}.toml").write_text(render(name, modules)[0])
-    print(f"écrit {len(profiles)} profils")
+    (ROOT / "mise.toml").write_text(render_root())
+    print(f"écrit {len(profiles)} profils et mise.toml")
     sys.exit(0)
+
+if (ROOT / "mise.toml").read_text() != render_root():
+    report("FAIL", "racine", "mise.toml désynchronisé des modules : python3 -I scripts/profiles.py --write")
+else:
+    report("PASS", "racine", "mise.toml suit les modules")
 
 locked = set(load(ROOT / "mise.lock").get("tools", {}))
 on_disk = {p.stem for p in (ROOT / "profiles").glob("*.toml")}
@@ -109,6 +129,13 @@ for name, modules in profiles.items():
         report("FAIL", f"profil-{name}", f"résolu {sorted(got ^ set(tools))} en écart")
     else:
         report("PASS", f"profil-{name}", f"{len(tools)} outils ({', '.join(modules)})")
+
+# Un outil pipx verrouillé ne s'installe qu'avec un uv récent : le profil doit le fournir, pas la machine.
+PIPX = {t for t, v in load(ROOT / "mise.lock")["tools"].items() if any("uv" in entry for entry in v)}
+for name, modules in profiles.items():
+    tools = render(name, modules)[1]
+    if PIPX & set(tools) and "uv" not in tools:
+        report("FAIL", f"uv-{name}", f"module python (uv) requis par {sorted(PIPX & set(tools))}")
 
 # Rust ne sert qu'au Mac : aucun autre profil ne le porte.
 for name, modules in profiles.items():
