@@ -1,5 +1,5 @@
 # Profil agent-web : GÉNÉRÉ par scripts/profiles.py --write depuis profiles.toml. Ne pas éditer.
-# Modules : base, node, cloudflare
+# Modules : base, python, node, cloudflare
 [tools]
 "just" = "1.59.0"
 "gh" = "2.108.0"
@@ -14,5 +14,9 @@
 "pre-commit" = "4.7.0"
 "age" = "1.4.0"
 "sops" = "3.13.3"
+"yamllint" = { version = "1.35", python = "3.14" }
+"python" = "3.15.3"
+"uv" = "0.14.0"
+"ruff" = "0.17.8"
 "node" = "26.15.1"
 "npm:wrangler" = "4.176.0"

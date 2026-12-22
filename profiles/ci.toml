@@ -2,7 +2,6 @@
 # Modules : ci, python
 [tools]
 "terraform" = "1.17.3"
-"yamllint" = { version = "1.35", python = "3.14" }
 "markdownlint-cli2" = "0.14"
 "zizmor" = "1.32.0"
 "kyverno" = "1.20.0"

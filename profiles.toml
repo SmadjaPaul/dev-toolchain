@@ -8,6 +8,6 @@ agent-infra = ["base", "python", "kube", "iac", "doppler", "ci", "gcp", "oracle"
 agent-go = ["base", "python", "go", "security"]                # providers Terraform
 agent-check = ["base", "python", "security"]          # contrôles d'un dépôt de documentation et de scripts (Atlas)
 agent-code = ["base", "python", "node", "security"]   # dépôt de scripts Python et Node (agent-harness)
-agent-web = ["base", "node", "cloudflare"]
+agent-web = ["base", "python", "node", "cloudflare"]  # python : yamllint (base) en a besoin
 ci = ["ci", "python"]
 dev-mac = ["base", "kube", "iac", "python", "node", "rust", "gcp", "oracle", "cloudflare", "doppler", "mac"]  # le Mac, avec Rust
