@@ -3,6 +3,8 @@
 # Sortie : lignes PASS/FAIL, puis DEV_TOOLCHAIN_CHECK=PASS|FAIL.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# La config globale du poste (profil dev-mac) ne doit pas entrer dans la résolution des profils.
+export MISE_GLOBAL_CONFIG_FILE=/dev/null
 
 failed=0
 report() {
