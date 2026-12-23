@@ -25,6 +25,16 @@ Rust n'est que dans `dev-mac` : aucun dépôt ne compile de Rust (providers en G
 Un profil qui porte un outil `pipx:` porte aussi `python`, pour uv : avec l'uv trop ancien d'une machine, l'installation verrouillée échoue. `check.sh` l'impose.
 Ajouter un profil : une ligne dans `profiles.toml`, puis `--write`, puis commiter.
 
+## Poser le Mac
+
+Prérequis : Homebrew, puis `brew install mise` (2026.12.2 ou plus, la version de la CI ; la 2026.11.14 refuse l'attestation de uv). Compter environ 5 Gio libres.
+
+```bash
+bash scripts/mac-setup.sh <SHA complet du dernier tag>
+```
+
+Le script remplace `~/.config/mise/config.toml`, `mise.lock` et `locks/`, puis lance `mise install --locked`. Il refuse d'écraser un `config.toml` écrit à la main. Activer le shell une fois : `eval "$(mise activate zsh)"` dans `~/.zshrc`. Les applications (casks) et les dotfiles restent hors de ce dépôt.
+
 ## Brancher un dépôt
 
 Le gabarit [copier](https://copier.readthedocs.io) de ce dépôt pose le profil, son lock et ses graphes dans `.config/mise/`. Il n'exécute aucune commande.

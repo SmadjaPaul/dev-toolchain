@@ -34,6 +34,9 @@ if python3 -I scripts/profiles.py; then report PASS profils "tous les profils se
 v=$(sed -n 's/^"github:dbt-labs\/dbt" = "\(.*\)"$/\1/p' modules/data.toml)
 if grep -q "^DBT_VERSION=$v " scripts/dbt-adbc-macos.sh; then report PASS dbt-macos "$v"; else report FAIL dbt-macos "scripts/dbt-adbc-macos.sh ne suit pas dbt $v"; fi
 
+# 3c. Le script du Mac est au moins syntaxiquement valide.
+if bash -n scripts/mac-setup.sh; then report PASS mac-setup "syntaxe"; else report FAIL mac-setup "bash -n échoue"; fi
+
 # 4. Aucun secret ni adresse personnelle dans le dépôt.
 if grep -rIiE 'BEGIN [A-Z ]*PRIVATE KEY|dp\.st\.|ghp_|token *= *"[^"]+"|password *=' --exclude-dir=.git --exclude=check.sh . >/dev/null 2>&1; then
   report FAIL secrets "motif de secret trouvé"
