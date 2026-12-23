@@ -4,7 +4,9 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # La config globale du poste (profil dev-mac) ne doit pas entrer dans la résolution des profils.
-export MISE_GLOBAL_CONFIG_FILE=/dev/null
+MISE_CONFIG_DIR=$(mktemp -d)
+export MISE_CONFIG_DIR
+trap 'rmdir "$MISE_CONFIG_DIR" 2>/dev/null || true' EXIT
 
 failed=0
 report() {
