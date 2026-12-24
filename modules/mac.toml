@@ -1,5 +1,5 @@
 # Outils propres au poste macOS (profil dev-mac). PLT-925.
 [tools]
-kcl = "0.11.2"
+kcl = "0.13.3"
 polaris = "10.2.9"
-zoxide = "0.9.4"
+zoxide = "0.11.0"

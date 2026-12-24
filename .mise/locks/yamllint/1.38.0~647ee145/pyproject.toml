@@ -2,4 +2,4 @@
 name = "mise-pypi-tool-environment"
 version = "0.0.0"
 requires-python = "==3.14.*"
-dependencies = ["oci-cli==3.99.0"]
+dependencies = ["yamllint==1.38.0"]
