@@ -1,8 +1,8 @@
 # Infrastructure as code : OpenTofu et ses contrôles.
 [tools]
-opentofu = "1.13.11"
+opentofu = "1.13.13"
 tflint = "0.66.0"
 terraform-docs = "0.25.1"
 conftest = "0.71.1"
 # ansible-core suffit : les playbooks de homelab-infra n'utilisent que ansible.builtin. Python privé 3.14 : 2.21 ne déclare pas 3.15.
-"pipx:ansible-core" = { version = "2.21.7", python = "3.14" }
+"pipx:ansible-core" = { version = "2.22.1", python = "3.14" }

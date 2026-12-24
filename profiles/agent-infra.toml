@@ -1,7 +1,7 @@
 # Profil agent-infra : GÉNÉRÉ par scripts/profiles.py --write depuis profiles.toml. Ne pas éditer.
 # Modules : base, python, kube, iac, doppler, ci, gcp, oracle, node, cloudflare, security
 [tools]
-"just" = "1.59.0"
+"just" = "1.60.0"
 "gh" = "2.108.0"
 "jq" = "1.8.2"
 "yq" = "4.55.1"
@@ -14,7 +14,7 @@
 "pre-commit" = "4.7.0"
 "age" = "1.4.0"
 "sops" = "3.13.3"
-"yamllint" = { version = "1.35", python = "3.14" }
+"yamllint" = { version = "1.38.0", python = "3.14" }
 "python" = "3.15.3"
 "uv" = "0.14.0"
 "ruff" = "0.17.8"
@@ -27,23 +27,23 @@
 "kubeconform" = "0.8.0"
 "kubectx" = "0.11.0"
 "talosctl" = "1.14.8"
-"opentofu" = "1.13.11"
+"opentofu" = "1.13.13"
 "tflint" = "0.66.0"
 "terraform-docs" = "0.25.1"
 "conftest" = "0.71.1"
-"pipx:ansible-core" = { version = "2.21.7", python = "3.14" }
+"pipx:ansible-core" = { version = "2.22.1", python = "3.14" }
 "doppler" = "3.77.1"
-"fnox" = "1.53.0"
+"fnox" = "1.54.0"
 "terraform" = "1.17.3"
 "markdownlint-cli2" = "0.14"
-"zizmor" = "1.32.0"
+"zizmor" = "1.33.1"
 "kyverno" = "1.20.0"
-"vale" = "3.32.0"
+"vale" = "3.33.1"
 "prek" = "0.6.2"
 "ruby" = "4.0.10"
 "gcloud" = "596.0.0"
-"pipx:oci-cli" = { version = "3.99.0", python = "3.14" }
+"pipx:oci-cli" = { version = "3.99.1", python = "3.14" }
 "node" = "26.15.1"
-"npm:wrangler" = "4.176.0"
+"npm:wrangler" = "4.177.0"
 "osv-scanner" = "2.8.1"
 "pipx:semgrep" = { version = "1.190.0", python = "3.14" }

@@ -1,4 +1,4 @@
 # Oracle Cloud (Always Free strict). Installé par pipx : le lock fige la version et ses dépendances (.mise/locks).
 # Python privé 3.14 : son verrou fixe PyYAML 6.0.3, sans paquet binaire pour Python 3.15.
 [tools]
-"pipx:oci-cli" = { version = "3.99.0", python = "3.14" }
+"pipx:oci-cli" = { version = "3.99.1", python = "3.14" }
