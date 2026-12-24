@@ -39,7 +39,7 @@
 "zizmor" = "1.32.0"
 "kyverno" = "1.20.0"
 "vale" = "3.32.0"
-"prek" = "0.6.1"
+"prek" = "0.6.2"
 "ruby" = "4.0.10"
 "gcloud" = "596.0.0"
 "pipx:oci-cli" = { version = "3.99.0", python = "3.14" }
