@@ -47,7 +47,7 @@ run = "mise lock --platform linux-x64,linux-arm64,macos-arm64"
 "pipx:ansible-core" = { version = "2.21.7", python = "3.14" }
 "pipx:oci-cli" = { version = "3.99.0", python = "3.14" }
 "pipx:semgrep" = { version = "1.190.0", python = "3.14" }
-"polaris" = "9.6.4"
+"polaris" = "10.2.9"
 "pre-commit" = "4.7.0"
 "prek" = "0.6.2"
 "python" = "3.15.3"
