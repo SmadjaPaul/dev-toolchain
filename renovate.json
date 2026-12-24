@@ -30,6 +30,18 @@
       "matchManagers": ["mise"],
       "matchPackageNames": ["kubectl", "kubernetes/kubernetes"],
       "allowedVersions": "<1.38"
+    },
+    {
+      "description": "Au plus une mineure au-dessus du Talos en service (1.13, homelab-infra talos_version). À relever avec lui.",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["talosctl"],
+      "allowedVersions": "<1.15"
+    },
+    {
+      "description": "0.25.0 rend rouge le contrôle markdownlint de homelab-infra. À lever quand il passe avec la nouvelle version.",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["markdownlint-cli2"],
+      "allowedVersions": "<0.15"
     }
   ]
 }
