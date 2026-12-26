@@ -33,14 +33,14 @@
 "conftest" = "0.71.1"
 "pipx:ansible-core" = { version = "2.22.1", python = "3.14" }
 "doppler" = "3.77.1"
-"fnox" = "1.54.0"
+"fnox" = "1.55.0"
 "terraform" = "1.17.3"
 "markdownlint-cli2" = "0.14"
 "zizmor" = "1.33.1"
 "kyverno" = "1.20.0"
 "vale" = "3.33.1"
 "prek" = "0.6.2"
-"ruby" = "4.0.10"
+"ruby" = "4.1.0"
 "gcloud" = "596.0.0"
 "pipx:oci-cli" = { version = "3.99.1", python = "3.14" }
 "node" = "26.15.1"

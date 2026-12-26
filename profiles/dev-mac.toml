@@ -38,7 +38,7 @@
 "pipx:oci-cli" = { version = "3.99.1", python = "3.14" }
 "npm:wrangler" = "4.177.0"
 "doppler" = "3.77.1"
-"fnox" = "1.54.0"
+"fnox" = "1.55.0"
 "kcl" = "0.13.3"
 "polaris" = "10.2.9"
 "zoxide" = "0.11.0"
