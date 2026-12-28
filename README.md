@@ -9,19 +9,23 @@ Outils de développement partagés (mise) pour le Mac, les workers du cluster et
 - `profiles/<nom>.toml` : fichier **généré** (`python3 -I scripts/profiles.py --write`), un `[tools]` à plat. Il est plat parce que mise interdit `include` dans un fichier inclus.
 - `mise.lock` (+ `.mise/locks/`) : un seul lock pour tous les modules. Un profil est un sous-ensemble : le consommateur copie ce lock au même SHA, `mise install --locked` n'installe que les outils du profil.
 
+`commun` désigne les cinq modules cli, qualite, chiffrement, python et python-qualite.
+
 | Profil | Modules | Pour |
 |---|---|---|
-| `agent-base` | base, python | agent généraliste |
-| `agent-data` | base, python, data | data platform (Orilue) |
-| `agent-infra` | base, python, kube, iac, doppler, ci, gcp, oracle, node, cloudflare, security | cluster, IaC, cloud |
-| `agent-go` | base, python, go, security | providers Terraform |
-| `agent-check` | base, python, security | contrôles d'un dépôt de documentation et de scripts (Atlas) |
-| `agent-code` | base, python, node, security | dépôt de scripts Python et Node (agent-harness) |
-| `agent-web` | base, python, node, cloudflare | sites, wrangler |
-| `ci` | ci, python | jobs de contrôle CI |
-| `dev-mac` | base, kube, iac, python, node, rust, gcp, oracle, cloudflare, doppler, mac | poste de Paul |
+| `agent-leger` | cli, python, node | socle d'agent minimal (8 outils) |
+| `agent-base` | commun | agent généraliste |
+| `agent-data` | commun, data | data platform (Orilue) |
+| `agent-infra` | commun, kube-acces, kube-rendu, kube-gitops, iac, doppler, fnox, ci, gcp, oracle, node, cloudflare, security | cluster, IaC, cloud |
+| `agent-go` | commun, go, security | providers Terraform |
+| `agent-check` | commun, security | contrôles d'un dépôt de documentation et de scripts (Atlas) |
+| `agent-code` | commun, node, security | dépôt de scripts Python et Node (agent-harness) |
+| `agent-web` | commun, node, cloudflare | sites, wrangler |
+| `ci` | ci, python, python-qualite | jobs de contrôle CI |
+| `dev-mac` | cli, python, node, kube-acces, doppler, confort | poste de travail macOS (13 outils) |
 
-Rust n'est que dans `dev-mac` : aucun dépôt ne compile de Rust (providers en Go), `check.sh` l'impose.
+`dev-mac` ne porte que le nécessaire hors dépôt. Les autres outils viennent du profil du dépôt où l'on travaille.
+Rust est un module sans profil : aucun dépôt ne compile de Rust (providers en Go), `check.sh` l'impose.
 Un profil qui porte un outil `pipx:` porte aussi `python`, pour uv : avec l'uv trop ancien d'une machine, l'installation verrouillée échoue. `check.sh` l'impose.
 Ajouter un profil : une ligne dans `profiles.toml`, puis `--write`, puis commiter.
 

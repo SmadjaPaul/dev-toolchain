@@ -2,12 +2,13 @@
 # profiles/<nom>.toml (un [tools] à plat : mise interdit `include` dans un fichier inclus) ; check.sh vérifie la synchro.
 # Un consommateur inclut UN profil : include = ["git::https://github.com/SmadjaPaul/dev-toolchain.git//profiles/<nom>.toml?ref=<sha>"]
 [profiles]
-agent-base = ["base", "python"]
-agent-data = ["base", "python", "data"]              # Orilue : dbt v2
-agent-infra = ["base", "python", "kube", "iac", "doppler", "ci", "gcp", "oracle", "node", "cloudflare", "security"]
-agent-go = ["base", "python", "go", "security"]                # providers Terraform
-agent-check = ["base", "python", "security"]          # contrôles d'un dépôt de documentation et de scripts (Atlas)
-agent-code = ["base", "python", "node", "security"]   # dépôt de scripts Python et Node (agent-harness)
-agent-web = ["base", "python", "node", "cloudflare"]  # python : yamllint (base) en a besoin
-ci = ["ci", "python"]
-dev-mac = ["base", "kube", "iac", "python", "node", "rust", "gcp", "oracle", "cloudflare", "doppler", "mac"]  # le Mac, avec Rust
+agent-leger = ["cli", "python", "node"]  # socle d'agent minimal
+agent-base = ["cli", "qualite", "chiffrement", "python", "python-qualite"]
+agent-data = ["cli", "qualite", "chiffrement", "python", "python-qualite", "data"]  # Orilue : dbt v2
+agent-infra = ["cli", "qualite", "chiffrement", "python", "python-qualite", "kube-acces", "kube-rendu", "kube-gitops", "iac", "doppler", "fnox", "ci", "gcp", "oracle", "node", "cloudflare", "security"]
+agent-go = ["cli", "qualite", "chiffrement", "python", "python-qualite", "go", "security"]  # providers Terraform
+agent-check = ["cli", "qualite", "chiffrement", "python", "python-qualite", "security"]  # contrôles d'un dépôt de documentation et de scripts (Atlas)
+agent-code = ["cli", "qualite", "chiffrement", "python", "python-qualite", "node", "security"]  # dépôt de scripts Python et Node (agent-harness)
+agent-web = ["cli", "qualite", "chiffrement", "python", "python-qualite", "node", "cloudflare"]  # python : yamllint (qualite) en a besoin
+ci = ["ci", "python", "python-qualite"]
+dev-mac = ["cli", "python", "node", "kube-acces", "doppler", "confort"]  # le Mac ; le reste vient du dépôt

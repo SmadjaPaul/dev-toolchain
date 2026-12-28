@@ -1,5 +1,5 @@
 # Profil ci : GÉNÉRÉ par scripts/profiles.py --write depuis profiles.toml. Ne pas éditer.
-# Modules : ci, python
+# Modules : ci, python, python-qualite
 [tools]
 "terraform" = "1.17.3"
 "markdownlint-cli2" = "0.14"
