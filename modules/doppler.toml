@@ -1,4 +1,3 @@
-# Secrets : Doppler et fnox (le fnox.toml de chaque dépôt ne contient que des références).
+# Secrets : Doppler.
 [tools]
 doppler = "3.77.1"
-fnox = "1.54.0"

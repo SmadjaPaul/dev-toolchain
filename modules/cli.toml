@@ -1,0 +1,7 @@
+# Ligne de commande commune à toute machine et à tout worker (PLT-922).
+[tools]
+gh = "2.108.0"
+jq = "1.8.2"
+yq = "4.55.1"
+ripgrep = "16.0.0"
+fd = "10.5.2"

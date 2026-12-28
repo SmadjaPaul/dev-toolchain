@@ -1,0 +1,5 @@
+# Kubernetes : rendu et validation des manifestes.
+[tools]
+helm = "4.3.3"
+kustomize = "5.8.3"
+kubeconform = "0.8.0"

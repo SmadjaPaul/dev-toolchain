@@ -1,0 +1,11 @@
+# Profil agent-leger : GÉNÉRÉ par scripts/profiles.py --write depuis profiles.toml. Ne pas éditer.
+# Modules : cli, python, node
+[tools]
+"gh" = "2.108.0"
+"jq" = "1.8.2"
+"yq" = "4.55.1"
+"ripgrep" = "16.0.0"
+"fd" = "10.5.2"
+"python" = "3.15.3"
+"uv" = "0.14.0"
+"node" = "26.15.1"

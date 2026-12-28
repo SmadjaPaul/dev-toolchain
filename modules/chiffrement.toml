@@ -1,0 +1,4 @@
+# Chiffrement de fichiers.
+[tools]
+age = "1.4.0"
+sops = "3.13.3"

@@ -1,0 +1,5 @@
+# Kubernetes : GitOps et changement de contexte.
+[tools]
+flux2 = "2.10.2"
+argocd = "3.6.7"
+kubectx = "0.11.0"

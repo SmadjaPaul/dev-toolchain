@@ -375,29 +375,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831091"
 
-[[tools.kcl]]
-version = "0.13.3"
-backend = "aqua:kcl-lang/cli"
-specifiers = ["0.13.3"]
-
-[tools.kcl."platforms.linux-arm64"]
-checksum = "sha256:f9275285bfe7fb8e6911a7459dd4a81305ff176fac68455431c10de50aff36ff"
-checksum_source = "mise-versions"
-url = "https://github.com/kcl-lang/cli/releases/download/v0.13.3/kcl-v0.13.3-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/kcl-lang/cli/releases/assets/684315761"
-
-[tools.kcl."platforms.linux-x64"]
-checksum = "sha256:37c8bf8e965f3f04f512a46fdb1ba471174d7d4592a831123115bcedb77d2633"
-checksum_source = "mise-versions"
-url = "https://github.com/kcl-lang/cli/releases/download/v0.13.3/kcl-v0.13.3-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/kcl-lang/cli/releases/assets/684315760"
-
-[tools.kcl."platforms.macos-arm64"]
-checksum = "sha256:df663e05e53d09373d6cd34fe198626565804b4c9001e0da4b7c1e55a3506d77"
-checksum_source = "mise-versions"
-url = "https://github.com/kcl-lang/cli/releases/download/v0.13.3/kcl-v0.13.3-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/kcl-lang/cli/releases/assets/684315762"
-
 [[tools.kubeconform]]
 version = "0.8.0"
 backend = "aqua:yannh/kubeconform"
@@ -608,29 +585,6 @@ uv = { path = ".mise/locks/pipx-semgrep/1.190.0~134c6e35", digest = "sha256:cfd6
 
 [tools."pipx:semgrep".options]
 python = "3.14"
-
-[[tools.polaris]]
-version = "10.2.9"
-backend = "aqua:FairwindsOps/polaris"
-specifiers = ["10.2.9"]
-
-[tools.polaris."platforms.linux-arm64"]
-checksum = "sha256:6396de22cf91113cf313b574a23bbe8e28cb20facf5eefb0b11e8491e63b10ea"
-url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.9/polaris_10.2.9_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/897139466"
-provenance = "cosign"
-
-[tools.polaris."platforms.linux-x64"]
-checksum = "sha256:640b40ab485fd4bf139ab7f3b0cecaa2ac678955d6dd165f09d2eacac1b9f666"
-url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.9/polaris_10.2.9_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/897139465"
-provenance = "cosign"
-
-[tools.polaris."platforms.macos-arm64"]
-checksum = "sha256:55dcf2e21aa868e1a5aaa9608499f302444bd06c7cf059976a2385e661990e47"
-url = "https://github.com/FairwindsOps/polaris/releases/download/v10.2.9/polaris_10.2.9_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/FairwindsOps/polaris/releases/assets/897139609"
-provenance = "cosign"
 
 [[tools.pre-commit]]
 version = "4.7.0"

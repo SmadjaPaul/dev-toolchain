@@ -137,9 +137,9 @@ for name, modules in profiles.items():
     if PIPX & set(tools) and "uv" not in tools:
         report("FAIL", f"uv-{name}", f"module python (uv) requis par {sorted(PIPX & set(tools))}")
 
-# Rust ne sert qu'au Mac : aucun autre profil ne le porte.
+# Aucun dépôt ne compile de Rust : le module rust reste disponible, mais aucun profil ne le porte.
 for name, modules in profiles.items():
-    if "rust" in modules and name != "dev-mac":
-        report("FAIL", f"rust-{name}", "rust réservé au profil dev-mac")
+    if "rust" in modules:
+        report("FAIL", f"rust-{name}", "rust n'entre dans aucun profil")
 
 sys.exit(bad)
