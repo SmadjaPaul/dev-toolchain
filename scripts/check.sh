@@ -38,6 +38,14 @@ if python3 -I scripts/profiles.py; then report PASS profils "tous les profils se
 v=$(sed -n 's/^"github:dbt-labs\/dbt" = "\(.*\)"$/\1/p' modules/data.toml)
 if grep -q "^DBT_VERSION=$v " scripts/dbt-adbc-macos.sh; then report PASS dbt-macos "$v"; else report FAIL dbt-macos "scripts/dbt-adbc-macos.sh ne suit pas dbt $v"; fi
 
+# 3c. Surcharge semgrep (PLT-1029) : mcp et wcmatch corrigés, hors des bornes déclarées par semgrep. Un `mise lock --bump` la supprimerait.
+sg=$(ls .mise/locks/pipx-semgrep/*/uv.lock 2>/dev/null | head -1)
+if [ -n "$sg" ] && grep -A1 '^name = "mcp"$' "$sg" | grep -q '^version = "1\.30\.0"$' && grep -A1 '^name = "wcmatch"$' "$sg" | grep -q '^version = "13\.0\.2"$'; then
+  report PASS semgrep-surcharge "mcp 1.30.0, wcmatch 13.0.2"
+else
+  report FAIL semgrep-surcharge "uv.lock de semgrep : mcp 1.30.0 et wcmatch 13.0.2 attendus (voir README, « Surcharge semgrep »)"
+fi
+
 # 4. Aucun secret ni adresse personnelle dans le dépôt.
 if grep -rIiE 'BEGIN [A-Z ]*PRIVATE KEY|dp\.st\.|ghp_|token *= *"[^"]+"|password *=' --exclude-dir=.git --exclude=check.sh . >/dev/null 2>&1; then
   report FAIL secrets "motif de secret trouvé"

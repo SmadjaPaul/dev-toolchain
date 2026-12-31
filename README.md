@@ -90,6 +90,15 @@ Sans option, mise écrit le `uv.lock` d'un outil `pipx:` pour toutes les version
 
 Appliqué à semgrep, oci-cli, ansible-core et yamllint, avec une seule version privée (3.14). À retirer outil par outil quand il s'installe avec le Python du module `python`.
 
+## Surcharge semgrep (PLT-1029)
+
+semgrep 1.190.0 borne `wcmatch<9` et laisse `mcp` libre ; or `mcp` 1.29.0 et `wcmatch` 8.5.2 portent des avis OSV (GHSA-5h93-6whr-6q8j, GHSA-84m7-p3x7-pcfv, GHSA-qx49-fqc8-xw99, GHSA-rwrf-2pqf-9j8j, GHSA-w4fh-qvv9-3v23 ; GHSA-53pm-wgxf-c6qf, GHSA-5fhc-4v76-7q52). Le graphe `.mise/locks/pipx-semgrep/*/uv.lock` fige donc `mcp` 1.30.0 et `wcmatch` 13.0.2.
+
+mise ne sait pas porter une surcharge uv : l'option `with` respecte les bornes de semgrep, et un `pyproject.toml` modifié est rejeté. La surcharge est donc dans `uv.lock` seul (`[manifest] overrides`), et `mise lock` en accepte l'empreinte.
+
+- `mise lock --bump pipx:semgrep` supprime la surcharge ; `check.sh` échoue alors (`semgrep-surcharge`). Pour la refaire : ajouter temporairement `[tool.uv] override-dependencies = ["mcp==1.30.0", "wcmatch==13.0.2"]` au `pyproject.toml` du dossier, lancer `uv lock` dans ce dossier, rétablir le `pyproject.toml`, puis `mise lock`.
+- Retirer la surcharge quand une version de semgrep accepte `wcmatch` 13 sans elle.
+
 ## dbt (module `data`)
 
 `"github:dbt-labs/dbt"` : dbt v2 Core (Apache 2.0), binaire unique des releases GitHub, empreinte dans `mise.lock`. Plus de Python pour dbt.
