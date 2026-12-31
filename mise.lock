@@ -581,7 +581,7 @@ python = "3.14"
 version = "1.190.0"
 backend = "pipx:semgrep"
 specifiers = ["1.190.0"]
-uv = { path = ".mise/locks/pipx-semgrep/1.190.0~134c6e35", digest = "sha256:cfd67248634fc30c9cc8c94683db1287de3bc036da3b22b1ac740acfb619bfce" }
+uv = { path = ".mise/locks/pipx-semgrep/1.190.0~134c6e35", digest = "sha256:1cb91413639f4b6c787aca00f46ac1319bfc4aa757b24a23350764c2cb6e6a7f" }
 
 [tools."pipx:semgrep".options]
 python = "3.14"
